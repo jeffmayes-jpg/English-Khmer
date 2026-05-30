@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English–Khmer Dictionary | វចនានុក្រមអង់គ្លេស-ខ្មែរ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1565c0;--primary-dark:#003c8f;--primary-light:#5e92f3;--accent:#ffd700;--accent-dark:#c7a600;--text-dark:#1a1a2e;--text-medium:#4a4a6a;--text-light:#8888aa;--bg-light:#f0f4ff;--bg-white:#ffffff;--success:#4caf50;--danger:#f44336;--shadow:0 4px 20px rgba(21,101,192,.15);--tr:all .3s cubic-bezier(.4,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins','Noto Sans Khmer',sans-serif;background:linear-gradient(135deg,#e3f2fd 0%,#ede7f6 100%);min-height:100vh;color:var(--text-dark)}
+.screen{display:none;min-height:100vh;flex-direction:column;animation:fadeIn .3s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* === HEADER === */
+.hdr{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,.2);position:sticky;top:0;z-index:100}
+.hdr-title{font-size:1.15rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.hdr-km{font-family:'Noto Sans Khmer',sans-serif;font-size:.85rem;opacity:.8;margin-left:4px}
+.btn-icon{background:none;border:none;cursor:pointer;padding:8px;border-radius:50%;transition:var(--tr);font-size:1.2rem;color:#fff;line-height:1}
+.btn-icon:hover{background:rgba(255,255,255,.2)}
+
+/* === BUTTONS === */
+.btn{padding:11px 22px;border:none;border-radius:25px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:.875rem;font-weight:600;transition:var(--tr);display:inline-flex;align-items:center;gap:6px;text-decoration:none;justify-content:center}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px 15px rgba(21,101,192,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(21,101,192,.5)}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:var(--text-dark);box-shadow:0 4px 15px rgba(255,215,0,.4)}
+.btn-accent:hover{transform:translateY(-2px)}
+.btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-danger{background:linear-gradient(135deg,#ef5350,#c62828);color:#fff}
+.btn-sm{padding:7px 14px;font-size:.8rem}
+.btn-full{width:100%}
+
+/* === WELCOME === */
+#screen-welcome{background:linear-gradient(160deg,#1a237e 0%,#0d47a1 50%,#1565c0 100%);align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff}
+.w-logo{font-size:4.5rem;margin-bottom:12px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.w-title{font-size:1.9rem;font-weight:700;margin-bottom:6px}
+.w-km{font-family:'Noto Sans Khmer',sans-serif;font-size:1.3rem;color:var(--accent);margin-bottom:6px}
+.w-desc{font-size:.85rem;opacity:.75;margin-bottom:36px;max-width:380px;line-height:1.6}
+.w-card{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border-radius:20px;padding:28px;width:100%;max-width:400px;border:1px solid rgba(255,255,255,.2)}
+.form-group{margin-bottom:14px;text-align:left}
+.form-group label{display:block;font-size:.82rem;font-weight:600;margin-bottom:5px;color:rgba(255,255,255,.9)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 15px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.15);color:#fff;font-family:'Poppins',sans-serif;font-size:.9rem;outline:none;transition:var(--tr)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);background:rgba(255,255,255,.25)}
+.form-group input::placeholder{color:rgba(255,255,255,.55)}
+.form-group select option{background:#1565c0;color:#fff}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:rgba(255,255,255,.55);font-size:.82rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.25)}
+
+/* === MAIN CONTENT === */
+.content{flex:1;padding:18px;overflow-y:auto;padding-bottom:80px}
+
+/* === BOTTOM NAV === */
+.bot-nav{display:flex;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.1);position:sticky;bottom:0;z-index:50}
+.bot-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;cursor:pointer;transition:var(--tr);color:var(--text-light);font-size:.68rem;font-weight:600;border:none;background:transparent;font-family:'Poppins',sans-serif;gap:2px}
+.bot-item .ni{font-size:1.35rem}
+.bot-item.active{color:var(--primary)}
+.bot-item:hover{color:var(--primary);background:var(--bg-light)}
+
+/* === CARDS === */
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px;transition:var(--tr)}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(21,101,192,.2)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+
+.grade-card,.cat-card{background:#fff;border-radius:16px;padding:18px 14px;box-shadow:var(--shadow);text-align:center;cursor:pointer;transition:var(--tr);border:2px solid transparent}
+.grade-card:hover,.cat-card:hover{transform:translateY(-4px);border-color:var(--primary-light);box-shadow:0 8px 28px rgba(21,101,192,.25)}
+.grade-card.has-progress{border-color:var(--success);border-width:2px}
+.gn{font-size:2rem;font-weight:800;color:var(--primary);margin-bottom:2px}
+.gl{font-size:.75rem;color:var(--text-light)}
+.gp{width:100%;height:5px;background:#e0e0e0;border-radius:5px;margin-top:8px;overflow:hidden}
+.gp-fill{height:100%;background:linear-gradient(90deg,var(--success),#81c784);border-radius:5px;transition:width .5s ease}
+.ci{font-size:2.5rem;margin-bottom:6px}
+.cn{font-size:.88rem;font-weight:600;color:var(--text-dark)}
+
+/* === SECTION HEADER === */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-title{font-size:1.1rem;font-weight:700;color:var(--text-dark);display:flex;align-items:center;gap:8px}
+
+/* === SEARCH === */
+.search-bar{display:flex;align-items:center;background:#fff;border-radius:25px;padding:10px 16px;box-shadow:var(--shadow);margin-bottom:14px;gap:10px}
+.search-bar input{flex:1;border:none;outline:none;font-family:'Poppins',sans-serif;font-size:.9rem;background:transparent;color:var(--text-dark)}
+.search-bar span{color:var(--text-light)}
+
+/* === WORD CARDS === */
+.word-card{background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:10px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:var(--tr);border-left:4px solid transparent}
+.word-card:hover{border-left-color:var(--primary-light);transform:translateX(4px)}
+.word-card.learned{border-left-color:var(--success);background:#f1fff1}
+.we{font-size:.95rem;font-weight:600;color:var(--text-dark);flex:1}
+.wk{font-family:'Noto Sans Khmer',sans-serif;font-size:1.05rem;color:var(--primary);text-align:right}
+.wr{font-size:.72rem;color:var(--text-light);font-style:italic;text-align:right}
+.word-right{text-align:right}
+.learned-badge{font-size:.65rem;background:#e8f5e9;color:#2e7d32;padding:2px 7px;border-radius:10px;font-weight:700}
+
+/* === MODAL === */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.overlay.active{display:flex}
+.modal{background:#fff;border-radius:24px;padding:26px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;animation:slideUp .3s ease}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-title{font-size:1.2rem;font-weight:700;color:var(--text-dark)}
+.modal-close{background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--text-light);line-height:1;padding:4px;border-radius:50%;transition:var(--tr)}
+.modal-close:hover{background:#f0f0f0;color:var(--text-dark)}
+
+/* === TRANSLATION BOX === */
+.trans-box{background:linear-gradient(135deg,#e3f2fd,#e8eaf6);border-radius:16px;padding:20px;text-align:center;margin:14px 0}
+.km-text{font-family:'Noto Sans Khmer',sans-serif;font-size:2.2rem;font-weight:700;color:var(--primary-dark);margin-bottom:8px;line-height:1.4}
+.rom-text{font-size:.95rem;color:var(--text-medium);font-style:italic}
+.en-text{font-size:1rem;font-weight:600;color:var(--text-dark);margin-bottom:4px}
+
+/* === AUDIO BUTTONS === */
+.audio-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.aud-btn{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;border-radius:22px;padding:9px 18px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:.82rem;font-weight:600;transition:var(--tr);display:inline-flex;align-items:center;gap:6px}
+.aud-btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(21,101,192,.4)}
+.aud-btn.fem{background:linear-gradient(135deg,#e91e63,#ad1457)}
+.aud-btn.eng{background:linear-gradient(135deg,#ff6d00,#e65100)}
+.aud-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* === GENDER SECTION === */
+.gender-box{background:var(--bg-light);border-radius:12px;padding:14px;margin:10px 0}
+.gender-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e0e0e0}
+.gender-row:last-child{border-bottom:none}
+.gbadge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700}
+.gbadge.male{background:#e3f2fd;color:#1565c0}
+.gbadge.female{background:#fce4ec;color:#c2185b}
+.gbadge.both{background:#f3e5f5;color:#6a1b9a}
+.gender-km{font-family:'Noto Sans Khmer',sans-serif;font-size:1.1rem;color:var(--primary-dark);font-weight:600;flex:1;text-align:center}
+.gender-rom{font-size:.75rem;color:var(--text-light);font-style:italic;text-align:center}
+
+/* === GENDER TOGGLE (translator) === */
+.gtoggle{display:flex;gap:8px;margin-bottom:14px}
+.gtbtn{flex:1;padding:9px;border:2px solid var(--primary-light);border-radius:12px;background:transparent;cursor:pointer;font-family:'Poppins',sans-serif;font-size:.82rem;font-weight:600;transition:var(--tr);color:var(--primary)}
+.gtbtn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.gtbtn.fem-btn{border-color:#e91e63;color:#e91e63}
+.gtbtn.fem-btn.active{background:#e91e63;border-color:#e91e63;color:#fff}
+
+/* === TRANSLATOR SCREEN === */
+.tr-area{background:#fff;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+.tr-input{padding:18px;border-bottom:2px solid var(--bg-light)}
+.tr-input textarea{width:100%;border:none;outline:none;font-family:'Poppins',sans-serif;font-size:1rem;resize:none;min-height:100px;color:var(--text-dark);background:transparent}
+.tr-out{padding:18px;background:#f8fbff}
+.tr-km{font-family:'Noto Sans Khmer',sans-serif;font-size:1.35rem;font-weight:600;color:var(--primary-dark);margin-bottom:6px;min-height:40px;line-height:1.6}
+.tr-rom{font-size:.88rem;color:var(--text-medium);font-style:italic;min-height:20px}
+.tr-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-light);margin-bottom:6px}
+
+/* === INFO BOX === */
+.info-box{background:linear-gradient(135deg,#e3f2fd,#e8eaf6);border-radius:12px;padding:13px;margin:12px 0;font-size:.82rem;color:var(--text-medium);border-left:4px solid var(--primary);line-height:1.5}
+
+/* === ALPHABET === */
+.alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.alpha-card{background:#fff;border-radius:14px;padding:14px 10px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:var(--tr);border:2px solid transparent}
+.alpha-card:hover{border-color:var(--primary-light);transform:translateY(-3px)}
+.kl{font-family:'Noto Sans Khmer',sans-serif;font-size:2rem;font-weight:700;color:var(--primary-dark);display:block;margin-bottom:4px}
+.lr{font-size:.7rem;color:var(--text-medium);font-style:italic}
+.ln{font-size:.68rem;color:var(--text-light);margin-top:2px}
+
+/* === FLASHCARD === */
+.flashcard{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border-radius:24px;padding:40px 30px;text-align:center;box-shadow:0 10px 40px rgba(21,101,192,.4);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .3s ease;margin-bottom:16px}
+.flashcard:hover{transform:scale(1.02)}
+.fl-kl{font-family:'Noto Sans Khmer',sans-serif;font-size:3.5rem;font-weight:700;margin-bottom:10px}
+.fl-rom{font-size:1rem;opacity:.8;font-style:italic}
+.fl-name{font-size:.85rem;opacity:.65;margin-top:6px}
+.fl-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px}
+
+/* === PROGRESS === */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.stat-card{background:#fff;border-radius:14px;padding:16px;box-shadow:var(--shadow);text-align:center}
+.stat-num{font-size:2rem;font-weight:800;color:var(--primary)}
+.stat-lbl{font-size:.75rem;color:var(--text-light);margin-top:2px}
+
+/* === NAV TABS === */
+.nav-tabs{display:flex;background:#fff;border-radius:14px;padding:4px;box-shadow:var(--shadow);margin-bottom:16px;gap:4px;overflow-x:auto}
+.nav-tab{flex:1;min-width:70px;padding:9px 12px;border:none;border-radius:10px;background:transparent;cursor:pointer;font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:600;color:var(--text-light);transition:var(--tr);white-space:nowrap}
+.nav-tab.active{background:var(--primary);color:#fff}
+
+/* === TOAST === */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#333;color:#fff;padding:11px 22px;border-radius:25px;font-size:.88rem;font-weight:500;z-index:9999;transition:transform .3s ease;max-width:320px;text-align:center;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:#388e3c}
+.toast.error{background:#c62828}
+
+/* === BADGE / SPINNER / MISC === */
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.68rem;font-weight:700}
+.badge-blue{background:#e3f2fd;color:var(--primary)}
+.badge-gold{background:#fff8e1;color:#f57f17}
+.badge-green{background:#e8f5e9;color:#2e7d32}
+.spinner{width:22px;height:22px;border:3px solid rgba(21,101,192,.25);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:middle}
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-light)}
+.empty-state .ei{font-size:3rem;margin-bottom:10px}
+.light-form .form-group label{color:var(--text-dark)}
+.light-form .form-group input,.light-form .form-group select,.light-form .form-group textarea{background:var(--bg-light);color:var(--text-dark);border-color:#d0d0e0}
+.light-form .form-group input:focus,.light-form .form-group select:focus{border-color:var(--primary);background:#fff}
+.light-form .form-group input::placeholder{color:var(--text-light)}
+.user-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:25px;padding:5px 12px;font-size:.78rem;font-weight:600}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:20px;padding:6px 14px;font-family:'Poppins',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:var(--tr)}
+.back-btn:hover{background:rgba(255,255,255,.25)}
+.word-num{width:24px;height:24px;background:var(--bg-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--text-light);flex-shrink:0}
+.progress-wrap{background:#e0e0e0;border-radius:10px;height:7px;overflow:hidden;margin:6px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-light));border-radius:10px;transition:width .5s ease}
+
+@media(max-width:480px){.card-grid{grid-template-columns:repeat(2,1fr)}.alpha-grid{grid-template-columns:repeat(3,1fr)}.w-title{font-size:1.55rem}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* custom-user word indicator */
+.custom-badge{font-size:.62rem;background:#fff3e0;color:#e65100;padding:2px 6px;border-radius:8px;font-weight:700;margin-left:4px}
+</style>
+</head>
+<body>
+
+<!-- ===================== WELCOME SCREEN ===================== -->
+<div id="screen-welcome" class="screen active" style="display:flex">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;background:linear-gradient(160deg,#1a237e 0%,#0d47a1 50%,#1565c0 100%);color:#fff">
+    <div class="w-logo">📚</div>
+    <div class="w-title">English–Khmer Dictionary</div>
+    <div class="w-km">វចនានុក្រមអង់គ្លេស-ខ្មែរ</div>
+    <div class="w-desc">Learn Khmer from K–12 grade levels, categories, alphabet & more. Gender-specific translations, audio playback &amp; progress tracking.</div>
+    <div class="w-card">
+      <div class="form-group">
+        <label>👤 Your Name (to save progress)</label>
+        <input type="text" id="inp-username" placeholder="Enter your name..." maxlength="30">
+      </div>
+      <button class="btn btn-accent btn-full" onclick="loginUser()">🎓 Login &amp; Save Progress</button>
+      <div class="divider">or</div>
+      <button class="btn btn-outline btn-full" style="border-color:rgba(255,255,255,.5);color:#fff" onclick="guestMode()">👤 Continue as Guest</button>
+      <div style="font-size:.72rem;opacity:.6;margin-top:10px">Guest mode: no progress saved between visits</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MAIN SCREEN ===================== -->
+<div id="screen-main" class="screen">
+  <!-- Dynamic Header -->
+  <div class="hdr" id="main-hdr">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="back-btn" id="hdr-back" style="display:none" onclick="goBack()">← Back</button>
+      <span id="hdr-title-text">
+        <span class="hdr-title">📚 Khmer Dictionary <span class="hdr-km">វចនានុក្រម</span></span>
+      </span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span id="user-chip-hdr" class="user-chip"></span>
+      <button class="btn-icon" title="Exit" onclick="exitApp()">🚪</button>
+    </div>
+  </div>
+
+  <!-- Content area (swappable) -->
+  <div class="content" id="main-content">
+    <!-- Will be filled dynamically -->
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bot-nav" id="bot-nav">
+    <button class="bot-item active" data-tab="browse" onclick="switchTab('browse',this)">
+      <span class="ni">🔍</span>Browse
+    </button>
+    <button class="bot-item" data-tab="translate" onclick="switchTab('translate',this)">
+      <span class="ni">🔄</span>Translate
+    </button>
+    <button class="bot-item" data-tab="learn" onclick="switchTab('learn',this)">
+      <span class="ni">🔡</span>Alphabet
+    </button>
+    <button class="bot-item" data-tab="progress" onclick="switchTab('progress',this)">
+      <span class="ni">📊</span>Progress
+    </button>
+  </div>
+</div>
+
+<!-- ===================== WORD DETAIL MODAL ===================== -->
+<div class="overlay" id="word-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title" id="wm-english"></div>
+      <button class="modal-close" onclick="closeModal('word-modal')">✕</button>
+    </div>
+    <div id="wm-body"></div>
+  </div>
+</div>
+
+<!-- ===================== ADD WORD MODAL ===================== -->
+<div class="overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">➕ Add Custom Word / Phrase</div>
+      <button class="modal-close" onclick="closeModal('add-modal')">✕</button>
+    </div>
+    <div class="light-form">
+      <div class="form-group">
+        <label>English Word / Phrase *</label>
+        <input type="text" id="add-en" placeholder="e.g. beautiful flower">
+      </div>
+      <div class="form-group">
+        <label>Khmer Translation (auto-fetched if empty)</label>
+        <input type="text" id="add-km" placeholder="ផ្កាស្អាត (leave blank to auto-translate)">
+      </div>
+      <div class="form-group">
+        <label>English Transliteration (romanized Khmer)</label>
+        <input type="text" id="add-rom" placeholder="phka sa'at (leave blank to auto-fetch)">
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="add-cat">
+          <option value="custom">Custom</option>
+          <option value="colors">Colors</option>
+          <option value="numbers">Numbers</option>
+          <option value="travel">Travel</option>
+          <option value="commerce">Commerce</option>
+          <option value="food">Food</option>
+          <option value="family">Family</option>
+          <option value="school">School</option>
+          <option value="transportation">Transportation</option>
+          <option value="clothing">Clothing</option>
+          <option value="greetings">Greetings</option>
+          <option value="health">Health</option>
+          <option value="technology">Technology</option>
+        </select>
+      </div>
+      <div id="add-status" style="margin:8px 0;font-size:.82rem;color:var(--primary)"></div>
+      <button class="btn btn-primary btn-full" onclick="addCustomWord()">✅ Add Word</button>
+      <button class="btn btn-outline btn-full" style="margin-top:8px" onclick="closeModal('add-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== LETTER DETAIL MODAL ===================== -->
+<div class="overlay" id="letter-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title" id="lm-title">Khmer Letter</div>
+      <button class="modal-close" onclick="closeModal('letter-modal')">✕</button>
+    </div>
+    <div id="lm-body"></div>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toast" class="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  APP DATA
+// ═══════════════════════════════════════════════════════════
+
+const GRADE_WORDS = {
+'K':[
+{id:'K01',en:'apple',km:'ផ្លែប៉ោម',rom:"phlae p'aom"},
+{id:'K02',en:'ball',km:'បាល់',rom:'bal'},
+{id:'K03',en:'cat',km:'ឆ្មា',rom:'chhma'},
+{id:'K04',en:'dog',km:'ឆ្កែ',rom:'chhkae'},
+{id:'K05',en:'egg',km:'ពង',rom:'pong'},
+{id:'K06',en:'fish',km:'ត្រី',rom:'trey'},
+{id:'K07',en:'house',km:'ផ្ទះ',rom:'phtah'},
+{id:'K08',en:'mother',km:'ម្ដាយ',rom:"m'day"},
+{id:'K09',en:'father',km:'ឪពុក',rom:'ov-puk'},
+{id:'K10',en:'water',km:'ទឹក',rom:'teuk'},
+{id:'K11',en:'food',km:'អាហារ',rom:'a-har'},
+{id:'K12',en:'sun',km:'ព្រះអាទិត្យ',rom:'preah a-dit'},
+{id:'K13',en:'moon',km:'ព្រះច័ន្ទ',rom:'preah chan'},
+{id:'K14',en:'tree',km:'ដើមឈើ',rom:'daem chheu'},
+{id:'K15',en:'bird',km:'សត្វបក្សី',rom:'sat pak-sey'},
+{id:'K16',en:'flower',km:'ផ្កា',rom:'phka'},
+{id:'K17',en:'book',km:'សៀវភៅ',rom:'siev-phov'},
+{id:'K18',en:'school',km:'សាលារៀន',rom:'sala-rien'},
+{id:'K19',en:'friend',km:'មិត្ត',rom:'met'},
+{id:'K20',en:'teacher',km:'គ្រូ',rom:'kru'},
+],
+'1':[
+{id:'1_01',en:'family',km:'គ្រួសារ',rom:'kruosa'},
+{id:'1_02',en:'home',km:'ផ្ទះ',rom:'phtah'},
+{id:'1_03',en:'play',km:'លេង',rom:'leng'},
+{id:'1_04',en:'read',km:'អាន',rom:'an'},
+{id:'1_05',en:'write',km:'សរសេរ',rom:'sor-sei'},
+{id:'1_06',en:'count',km:'រាប់',rom:'roab'},
+{id:'1_07',en:'color',km:'ពណ៌',rom:'por'},
+{id:'1_08',en:'shape',km:'រូបរាង',rom:'rup-riang'},
+{id:'1_09',en:'learn',km:'រៀន',rom:'rien'},
+{id:'1_10',en:'help',km:'ជួយ',rom:'chuoy'},
+{id:'1_11',en:'happy',km:'រីករាយ',rom:'rik-ray'},
+{id:'1_12',en:'sad',km:'ក្រៀម',rom:'kriem'},
+{id:'1_13',en:'big',km:'ធំ',rom:'thom'},
+{id:'1_14',en:'small',km:'តូច',rom:'toach'},
+{id:'1_15',en:'run',km:'រត់',rom:'rot'},
+{id:'1_16',en:'walk',km:'ដើរ',rom:'daer'},
+{id:'1_17',en:'eat',km:'ញ៉ាំ',rom:'nyam'},
+{id:'1_18',en:'drink',km:'ផឹក',rom:'pheuk'},
+{id:'1_19',en:'sleep',km:'គេង',rom:'keng'},
+{id:'1_20',en:'wake up',km:'ភ្ញាក់',rom:'phnyeak'},
+],
+'2':[
+{id:'2_01',en:'money',km:'លុយ',rom:'luy'},
+{id:'2_02',en:'market',km:'ផ្សារ',rom:'psar'},
+{id:'2_03',en:'store',km:'ហាង',rom:'hang'},
+{id:'2_04',en:'buy',km:'ទិញ',rom:'tinh'},
+{id:'2_05',en:'sell',km:'លក់',rom:'lok'},
+{id:'2_06',en:'name',km:'ឈ្មោះ',rom:'chhmoh'},
+{id:'2_07',en:'address',km:'អាសយដ្ឋាន',rom:'a-say-than'},
+{id:'2_08',en:'city',km:'ក្រុង',rom:'krong'},
+{id:'2_09',en:'country',km:'ប្រទេស',rom:'bra-tes'},
+{id:'2_10',en:'number',km:'លេខ',rom:'lek'},
+{id:'2_11',en:'letter',km:'អក្សរ',rom:'ak-sor'},
+{id:'2_12',en:'word',km:'ពាក្យ',rom:'piek'},
+{id:'2_13',en:'sentence',km:'ប្រយោគ',rom:'bra-yok'},
+{id:'2_14',en:'question',km:'សំណួរ',rom:'som-nour'},
+{id:'2_15',en:'answer',km:'ចម្លើយ',rom:'chom-laoy'},
+{id:'2_16',en:'right',km:'ត្រូវ',rom:'trouv'},
+{id:'2_17',en:'wrong',km:'ខុស',rom:'khoh'},
+{id:'2_18',en:'true',km:'ពិត',rom:'pit'},
+{id:'2_19',en:'false',km:'មិនពិត',rom:'min-pit'},
+{id:'2_20',en:'example',km:'ឧទាហរណ៍',rom:'u-ta-horn'},
+],
+'3':[
+{id:'3_01',en:'community',km:'សហគម៍',rom:'sa-ha-kom'},
+{id:'3_02',en:'environment',km:'បរិស្ថាន',rom:'bori-sthan'},
+{id:'3_03',en:'weather',km:'អាកាសធាតុ',rom:'a-kas-theat'},
+{id:'3_04',en:'season',km:'រដូវ',rom:'ra-dov'},
+{id:'3_05',en:'temperature',km:'សីតុណ្ហភាព',rom:'sei-ton-ha-pheap'},
+{id:'3_06',en:'government',km:'រដ្ឋាភិបាល',rom:'roat-tha-phi-bal'},
+{id:'3_07',en:'history',km:'ប្រវត្តិសាស្ត្រ',rom:'bra-vat-te-sas'},
+{id:'3_08',en:'geography',km:'ភូមិវិទ្យា',rom:'phu-mi-vit-tea'},
+{id:'3_09',en:'science',km:'វិទ្យាសាស្ត្រ',rom:'vit-tea-sas'},
+{id:'3_10',en:'culture',km:'វប្បធម៌',rom:'vop-tha-thom'},
+{id:'3_11',en:'tradition',km:'ប្រពៃណី',rom:'bra-pai-nei'},
+{id:'3_12',en:'celebrate',km:'ប្រារព្ធ',rom:'bra-rop'},
+{id:'3_13',en:'respect',km:'គោរព',rom:'ko-rop'},
+{id:'3_14',en:'responsibility',km:'ទំនួលខុសត្រូវ',rom:'tom-noul-khoh-trouv'},
+{id:'3_15',en:'language',km:'ភាសា',rom:'phea-sa'},
+{id:'3_16',en:'music',km:'តន្ត្រី',rom:'ton-trei'},
+{id:'3_17',en:'art',km:'សិល្បៈ',rom:'sel-pak'},
+{id:'3_18',en:'sport',km:'កីឡា',rom:'kei-la'},
+{id:'3_19',en:'nature',km:'ធម្មជាតិ',rom:'thom-ma-cheat'},
+{id:'3_20',en:'holiday',km:'ថ្ងៃបុណ្យ',rom:'thngai bon'},
+],
+'4':[
+{id:'4_01',en:'agriculture',km:'កសិកម្ម',rom:'ka-se-kom'},
+{id:'4_02',en:'technology',km:'បច្ចេកវិទ្យា',rom:'bach-chek-vit-tea'},
+{id:'4_03',en:'industry',km:'ឧស្សាហកម្ម',rom:'u-sa-ha-kom'},
+{id:'4_04',en:'economy',km:'សេដ្ឋកិច្ច',rom:'set-tha-kech'},
+{id:'4_05',en:'democracy',km:'លទ្ធិប្រជាធិបតេយ្យ',rom:'lot-phi-bra-chea-thi-ba-tei'},
+{id:'4_06',en:'citizenship',km:'សញ្ជាតិ',rom:'san-cheat'},
+{id:'4_07',en:'election',km:'ការបោះឆ្នោត',rom:'kar-boh-chhnot'},
+{id:'4_08',en:'leadership',km:'ភាពជាអ្នកដឹកនាំ',rom:'pheap-chea-nak-deuk-noam'},
+{id:'4_09',en:'cooperation',km:'កិច្ចសហប្រតិបត្តិការ',rom:'kech-sa-ha-bra-te-bat-ka'},
+{id:'4_10',en:'communication',km:'ទំនាក់ទំនង',rom:'tom-nak-tom-nong'},
+{id:'4_11',en:'electricity',km:'អគ្គិសនី',rom:'ak-ke-sa-nei'},
+{id:'4_12',en:'engineering',km:'វិស្វកម្ម',rom:'vis-va-kom'},
+{id:'4_13',en:'research',km:'ការស្រាវជ្រាវ',rom:'kar-srav-chrav'},
+{id:'4_14',en:'experiment',km:'ពិសោធន៍',rom:'pi-saot'},
+{id:'4_15',en:'evidence',km:'ភស្តុតាង',rom:'phos-to-tang'},
+{id:'4_16',en:'analysis',km:'ការវិភាគ',rom:'kar-vi-pheak'},
+{id:'4_17',en:'solution',km:'ដំណោះស្រាយ',rom:'dom-noh-sray'},
+{id:'4_18',en:'system',km:'ប្រព័ន្ធ',rom:'bra-pon'},
+{id:'4_19',en:'process',km:'ដំណើរការ',rom:'dom-naer-kar'},
+{id:'4_20',en:'invention',km:'ការបង្កើត',rom:'kar-bong-kaet'},
+],
+'5':[
+{id:'5_01',en:'civilization',km:'អរិយធម៌',rom:'a-ri-ya-thom'},
+{id:'5_02',en:'exploration',km:'ការស្វែងរក',rom:'kar-sveng-rok'},
+{id:'5_03',en:'revolution',km:'បដិវត្តន៍',rom:'ba-de-vot'},
+{id:'5_04',en:'independence',km:'ឯករាជ្យ',rom:'ek-reach'},
+{id:'5_05',en:'immigration',km:'អន្តោប្រវេសន៍',rom:'on-to-bra-ves'},
+{id:'5_06',en:'discrimination',km:'ការរើសអើង',rom:'kar-reus-aeng'},
+{id:'5_07',en:'equality',km:'សមភាព',rom:'som-pheap'},
+{id:'5_08',en:'justice',km:'យុត្តិធម៌',rom:'yut-te-thom'},
+{id:'5_09',en:'freedom',km:'សេរីភាព',rom:'sei-ri-pheap'},
+{id:'5_10',en:'legislation',km:'ច្បាប់',rom:'chbab'},
+{id:'5_11',en:'judiciary',km:'តុលាការ',rom:'to-la-kar'},
+{id:'5_12',en:'congress',km:'សភា',rom:'sa-phea'},
+{id:'5_13',en:'republic',km:'សាធារណរដ្ឋ',rom:'sa-thea-ro-na-roat'},
+{id:'5_14',en:'treaty',km:'សន្ធិសញ្ញា',rom:'son-the-san-nhea'},
+{id:'5_15',en:'diplomacy',km:'ការទូត',rom:'kar-tot'},
+{id:'5_16',en:'rights',km:'សិទ្ធ',rom:'set'},
+{id:'5_17',en:'vote',km:'បោះឆ្នោត',rom:'boh-chhnot'},
+{id:'5_18',en:'constitution',km:'រដ្ឋធម្មនុញ្ញ',rom:'roat-thom-ma-nunh'},
+{id:'5_19',en:'colony',km:'អាណានិគម',rom:'a-na-ni-kom'},
+{id:'5_20',en:'alliance',km:'សម្ព័ន្ធ',rom:'som-pon'},
+],
+'6':[
+{id:'6_01',en:'atmosphere',km:'បរិយាកាស',rom:'bo-ri-ya-kas'},
+{id:'6_02',en:'ecosystem',km:'អេកូប្រព័ន្ធ',rom:'eko-bra-pon'},
+{id:'6_03',en:'photosynthesis',km:'ការផ្លុំប្តូររស',rom:'bra-ke-ver-sel'},
+{id:'6_04',en:'gravity',km:'កម្លាំងទំនាញ',rom:'kom-lang-tom-nanh'},
+{id:'6_05',en:'molecule',km:'ម៉ូលេគុល',rom:'mo-le-kul'},
+{id:'6_06',en:'atom',km:'អាតូម',rom:'a-tom'},
+{id:'6_07',en:'element',km:'ធាតុ',rom:'theat'},
+{id:'6_08',en:'compound',km:'សមាសធាតុ',rom:'sa-mas-theat'},
+{id:'6_09',en:'reaction',km:'ប្រតិកម្ម',rom:'bra-te-kom'},
+{id:'6_10',en:'energy',km:'ថាមពល',rom:'tham-pol'},
+{id:'6_11',en:'matter',km:'សារធាតុ',rom:'sa-ra-theat'},
+{id:'6_12',en:'force',km:'កម្លាំង',rom:'kom-lang'},
+{id:'6_13',en:'motion',km:'ចលនា',rom:'cha-la-na'},
+{id:'6_14',en:'wave',km:'រលក',rom:'ro-lok'},
+{id:'6_15',en:'evolution',km:'វិវត្តន៍',rom:'vi-vot'},
+{id:'6_16',en:'genetics',km:'ហ្សែន',rom:'zhen'},
+{id:'6_17',en:'biodiversity',km:'ជីវចម្រុះ',rom:'chi-va-chom-roh'},
+{id:'6_18',en:'climate',km:'អាកាសធាតុ',rom:'a-kas-theat'},
+{id:'6_19',en:'cell',km:'កោសិកា',rom:'kav-se-ka'},
+{id:'6_20',en:'orbit',km:'គន្លង',rom:'kon-long'},
+],
+'7':[
+{id:'7_01',en:'algebra',km:'អាល់ហ្សែប',rom:'al-ze-b'},
+{id:'7_02',en:'geometry',km:'រូបមន្តគណិតវិទ្យា',rom:'rup-mon-ko-nit'},
+{id:'7_03',en:'proportion',km:'សមាមាត្រ',rom:'sa-ma-mat'},
+{id:'7_04',en:'percentage',km:'ភាគរយ',rom:'pheak-roy'},
+{id:'7_05',en:'probability',km:'ប្រូបាប',rom:'bro-bab'},
+{id:'7_06',en:'statistics',km:'ស្ថិតិ',rom:'stha-te'},
+{id:'7_07',en:'variable',km:'អថេរ',rom:'a-thei'},
+{id:'7_08',en:'equation',km:'សមីការ',rom:'sa-mei-kar'},
+{id:'7_09',en:'function',km:'អនុគមន៍',rom:'a-nu-kom'},
+{id:'7_10',en:'angle',km:'មុំ',rom:'mom'},
+{id:'7_11',en:'perimeter',km:'បរិមាត្រ',rom:'bo-ri-mat'},
+{id:'7_12',en:'area',km:'ផ្ទៃ',rom:'phtai'},
+{id:'7_13',en:'volume',km:'មាឌ',rom:'mead'},
+{id:'7_14',en:'ratio',km:'អត្រា',rom:'at-tra'},
+{id:'7_15',en:'integer',km:'ចំនួនគត់',rom:'chom-nuan-kot'},
+{id:'7_16',en:'fraction',km:'ប្រភាគ',rom:'bra-pheak'},
+{id:'7_17',en:'decimal',km:'ទសភាគ',rom:'tos-pheak'},
+{id:'7_18',en:'median',km:'មធ្យម',rom:'ma-thyom'},
+{id:'7_19',en:'diameter',km:'អង្កត់ផ្ចិត',rom:'ong-kot-phhchet'},
+{id:'7_20',en:'theorem',km:'ទ្រឹស្ដី',rom:'treus-dei'},
+],
+'8':[
+{id:'8_01',en:'renaissance',km:'សម័យ មធ្យម',rom:'sa-mai ma-thyom'},
+{id:'8_02',en:'reformation',km:'ការកែទម្រង់',rom:'kar-kae-tom-rong'},
+{id:'8_03',en:'imperialism',km:'ចក្រពត្ត',rom:'chak-ra-pot'},
+{id:'8_04',en:'nationalism',km:'ជាតិនិយម',rom:'cheat-ni-yom'},
+{id:'8_05',en:'industrialization',km:'ឧស្សាហូបនីយកម្ម',rom:'u-sa-ho-ba-ni-ya-kom'},
+{id:'8_06',en:'urbanization',km:'ការធ្វើទីក្រុង',rom:'kar-thveu-ti-krong'},
+{id:'8_07',en:'globalization',km:'សកលភាវូបនីយ',rom:'sa-kal-phea-vo-ba-ni-ya'},
+{id:'8_08',en:'capitalism',km:'មូលធននិយម',rom:'mol-tha-na-ni-yom'},
+{id:'8_09',en:'socialism',km:'សង្គមនិយម',rom:'song-kom-ni-yom'},
+{id:'8_10',en:'monarchy',km:'រាជាធិបតេយ្យ',rom:'reach-a-thi-ba-tei'},
+{id:'8_11',en:'propaganda',km:'ការផ្សព្វផ្សាយ',rom:'kar-psa-phsay'},
+{id:'8_12',en:'ideology',km:'លទ្ធិ',rom:'lot-phi'},
+{id:'8_13',en:'warfare',km:'ការប្រយុទ្ធ',rom:'kar-bra-yut'},
+{id:'8_14',en:'migration',km:'ការធ្វើដំណើរ',rom:'kar-thveu-dom-naer'},
+{id:'8_15',en:'colonialism',km:'អាណានិគម',rom:'a-na-ni-kom'},
+{id:'8_16',en:'abolition',km:'ការលុបបំបាត់',rom:'kar-lup-bom-bat'},
+{id:'8_17',en:'suffrage',km:'សិទ្ធបោះឆ្នោត',rom:'set-boh-chhnot'},
+{id:'8_18',en:'amendment',km:'វិសោធនកម្ម',rom:'vi-saot-na-kom'},
+{id:'8_19',en:'secession',km:'ការផ្តាច់ខ្លួន',rom:'kar-phdach-khluan'},
+{id:'8_20',en:'reconstruction',km:'ការស្ថាបនាឡើងវិញ',rom:'kar-stha-ba-na-laeng-vinh'},
+],
+'9':[
+{id:'9_01',en:'literature',km:'អក្សរសាស្ត្រ',rom:'ak-sor-sas'},
+{id:'9_02',en:'rhetoric',km:'ឃោសនា',rom:'kho-sa-na'},
+{id:'9_03',en:'metaphor',km:'ប្រៀបប្រដូច',rom:'briev-bra-doch'},
+{id:'9_04',en:'symbolism',km:'និមិត្ត',rom:'ni-mit'},
+{id:'9_05',en:'plot',km:'ខ្សែរឿង',rom:'khsae-ruong'},
+{id:'9_06',en:'theme',km:'ប្រធានបទ',rom:'bra-thean-bat'},
+{id:'9_07',en:'perspective',km:'ទស្សនៈ',rom:'tos-sa-na'},
+{id:'9_08',en:'irony',km:'ពាក្យបង្ខំ',rom:'piek-bong-khom'},
+{id:'9_09',en:'foreshadowing',km:'ការព្យាករណ៍',rom:'kar-pea-a-kor'},
+{id:'9_10',en:'narrative',km:'រឿងនិទាន',rom:'ruong-ni-tan'},
+{id:'9_11',en:'dialogue',km:'ការសន្ទនា',rom:'kar-son-ta-na'},
+{id:'9_12',en:'genre',km:'ប្រភេទ',rom:'bra-phet'},
+{id:'9_13',en:'poetry',km:'កំណាព្យ',rom:'kom-na-pea'},
+{id:'9_14',en:'prose',km:'រចនា',rom:'ro-cha-na'},
+{id:'9_15',en:'drama',km:'ល្ខោន',rom:'la-khaon'},
+{id:'9_16',en:'satire',km:'ការចំអក',rom:'kar-chom-ak'},
+{id:'9_17',en:'allegory',km:'ប្រយោគបង្ហាញ',rom:'bra-yok-bong-hanh'},
+{id:'9_18',en:'inference',km:'ការសន្និដ្ឋាន',rom:'kar-son-ni-than'},
+{id:'9_19',en:'characterization',km:'ការពណ៌នាតួអង្គ',rom:'kar-por-na-touv-ong'},
+{id:'9_20',en:'conflict',km:'ជម្លោះ',rom:'chom-loh'},
+],
+'10':[
+{id:'10_01',en:'trigonometry',km:'ត្រីកោណមាត្រ',rom:'trei-kon-mat'},
+{id:'10_02',en:'logarithm',km:'លោការីតំ',rom:'lo-ka-ri-tom'},
+{id:'10_03',en:'polynomial',km:'ពហុធា',rom:'pa-ho-thea'},
+{id:'10_04',en:'derivative',km:'អនុប្រមាណ',rom:'a-nu-bra-man'},
+{id:'10_05',en:'integral',km:'ធំបូក',rom:'thom-bok'},
+{id:'10_06',en:'matrix',km:'ម៉ាទ្រីស',rom:'ma-tres'},
+{id:'10_07',en:'vector',km:'វ៉ិចទ័រ',rom:'vech-tor'},
+{id:'10_08',en:'theorem',km:'ទ្រឹស្ដី',rom:'treus-dei'},
+{id:'10_09',en:'proof',km:'ភស្តុតាង',rom:'phos-to-tang'},
+{id:'10_10',en:'sequence',km:'លំដាប់',rom:'lom-dab'},
+{id:'10_11',en:'limit',km:'ដែន',rom:'daen'},
+{id:'10_12',en:'parabola',km:'ផ្ន័ក',rom:'phnak'},
+{id:'10_13',en:'permutation',km:'ការប្ដូរ',rom:'kar-bduor'},
+{id:'10_14',en:'combination',km:'ការជ្រើស',rom:'kar-chreas'},
+{id:'10_15',en:'regression',km:'ការថយ',rom:'kar-thay'},
+{id:'10_16',en:'asymptote',km:'ខ្សែអសមមាត្រ',rom:'khsae-a-som-mat'},
+{id:'10_17',en:'optimization',km:'ការបង្កើនប្រសិទ្ធ',rom:'kar-bong-kaen-bra-set'},
+{id:'10_18',en:'complex number',km:'ចំនួនស្មុគ',rom:'chom-nuan-smok'},
+{id:'10_19',en:'determinant',km:'ដេតែម',rom:'de-taem'},
+{id:'10_20',en:'eigenvalue',km:'តម្លៃបង្ហើប',rom:'tom-lai-bong-haep'},
+],
+'11':[
+{id:'11_01',en:'philosophy',km:'ទស្សនវិជ្ជា',rom:'tos-sa-na-vich-chea'},
+{id:'11_02',en:'ethics',km:'សីលធម៌',rom:'sei-la-thom'},
+{id:'11_03',en:'morality',km:'ការប្រព្រឹត្ត',rom:'kar-bra-prut'},
+{id:'11_04',en:'consciousness',km:'ស្មារតី',rom:'sma-rei'},
+{id:'11_05',en:'perception',km:'ការយល់',rom:'kar-yol'},
+{id:'11_06',en:'cognition',km:'ការយល់ដឹង',rom:'kar-yol-deung'},
+{id:'11_07',en:'psychology',km:'ចិត្តសាស្ត្រ',rom:'chet-sas'},
+{id:'11_08',en:'sociology',km:'សង្គមសាស្ត្រ',rom:'song-kom-sas'},
+{id:'11_09',en:'anthropology',km:'មនុស្សសាស្ត្រ',rom:'mo-nus-sas'},
+{id:'11_10',en:'linguistics',km:'ភាសាសាស្ត្រ',rom:'phea-sa-sas'},
+{id:'11_11',en:'semantics',km:'អត្ថន័យ',rom:'at-tho-nei'},
+{id:'11_12',en:'syntax',km:'វាក្យស្ព័ន្ធ',rom:'viek-som-pon'},
+{id:'11_13',en:'empiricism',km:'ប្រព័ន្ធប្រៃ',rom:'bra-pon-brai'},
+{id:'11_14',en:'rationalism',km:'ហេតុផល',rom:'hei-tho-phol'},
+{id:'11_15',en:'determinism',km:'ការចង',rom:'kar-chong'},
+{id:'11_16',en:'existentialism',km:'អ្វីនិយម',rom:'a-vei-ni-yom'},
+{id:'11_17',en:'pragmatism',km:'ទ្រឹស្ដីអ្វី',rom:'treus-dei-a-vei'},
+{id:'11_18',en:'relativism',km:'ទ្រឹស្ដីដែន',rom:'treus-dei-daen'},
+{id:'11_19',en:'epistemology',km:'ទ្រឹស្ដីចំណេះ',rom:'treus-dei-chom-neh'},
+{id:'11_20',en:'metaphysics',km:'ទ្រឹស្ដីខ',rom:'treus-dei-kha'},
+],
+'12':[
+{id:'12_01',en:'quantum',km:'ក្វ៉ានតំ',rom:'kvan-tom'},
+{id:'12_02',en:'relativity',km:'ទ្រឹស្ដីអ្វី',rom:'treus-dei-a-vei'},
+{id:'12_03',en:'thermodynamics',km:'ថែម','rom':'tha-mo-dy-na-mic'},
+{id:'12_04',en:'electromagnetism',km:'អំពើអ្វី',rom:'om-pu-a-vei'},
+{id:'12_05',en:'nuclear',km:'នុយក្លេ',rom:'nu-klei'},
+{id:'12_06',en:'biochemistry',km:'ជីវគីមី',rom:'chi-va-ki-mei'},
+{id:'12_07',en:'genomics',km:'ជីនូម',rom:'chi-nom'},
+{id:'12_08',en:'neuroscience',km:'វិទ្យាប្រសាទ',rom:'vit-tea-bra-sat'},
+{id:'12_09',en:'macroeconomics',km:'សេដ្ឋកិច្ចធំ',rom:'set-tha-kech-thom'},
+{id:'12_10',en:'microeconomics',km:'សេដ្ឋកិច្ចតូច',rom:'set-tha-kech-toach'},
+{id:'12_11',en:'geopolitics',km:'ភូមិរដ្ឋ',rom:'phu-mi-roat'},
+{id:'12_12',en:'cryptocurrency',km:'រូបិយបណ្ណ',rom:'ru-bi-ya-bon'},
+{id:'12_13',en:'biotechnology',km:'ជីវបច្ចេក',rom:'chi-va-bach-chek'},
+{id:'12_14',en:'nanotechnology',km:'ណាណូបច្ចេក',rom:'na-no-bach-chek'},
+{id:'12_15',en:'cryptography',km:'ការអ៊ិនគ្រីប',rom:'kar-in-krip'},
+{id:'12_16',en:'astrophysics',km:'រូបវិទ្យាតារា',rom:'rup-vit-tea-ta-ra'},
+{id:'12_17',en:'algorithm',km:'ក្បួន',rom:'kbuan'},
+{id:'12_18',en:'sustainability',km:'ការស្ថិតស្ថេរ',rom:'kar-sthat-sthei'},
+{id:'12_19',en:'consciousness',km:'ស្មារតី',rom:'sma-rei'},
+{id:'12_20',en:'singularity',km:'ឯកត្ថភាព',rom:'ek-kat-tha-pheap'},
+]
+};
+
+const CAT_WORDS = {
+colors:[
+{id:'COL01',en:'red',km:'ក្រហម',rom:'kra-hom'},
+{id:'COL02',en:'blue',km:'ខៀវ',rom:'khiev'},
+{id:'COL03',en:'green',km:'បៃតង',rom:'bai-tong'},
+{id:'COL04',en:'yellow',km:'លឿង',rom:'lueng'},
+{id:'COL05',en:'black',km:'ខ្មៅ',rom:'khmao'},
+{id:'COL06',en:'white',km:'ស',rom:'sa'},
+{id:'COL07',en:'orange',km:'ទឹកក្រូច',rom:'teuk-krouch'},
+{id:'COL08',en:'purple',km:'ស្វាយ',rom:'svay'},
+{id:'COL09',en:'pink',km:'ផ្កាឈូក',rom:'phka-chhuk'},
+{id:'COL10',en:'brown',km:'ត្នោត',rom:'tnot'},
+{id:'COL11',en:'gray',km:'ប្រផេះ',rom:'bro-pheh'},
+{id:'COL12',en:'gold',km:'មាស',rom:'meas'},
+{id:'COL13',en:'silver',km:'ប្រាក់',rom:'brak'},
+{id:'COL14',en:'beige',km:'ក្រែម',rom:'kraem'},
+{id:'COL15',en:'navy',km:'ខៀវចំណាស់',rom:'khiev-chom-nas'},
+{id:'COL16',en:'turquoise',km:'ខៀវវ័ណ',rom:'khiev-von'},
+{id:'COL17',en:'maroon',km:'ក្រហមងងឹត',rom:'kra-hom-ngong-eat'},
+{id:'COL18',en:'coral',km:'ក្រហមឆ្អើរ',rom:'kra-hom-chh-aer'},
+{id:'COL19',en:'teal',km:'បៃតងខៀវ',rom:'bai-tong-khiev'},
+{id:'COL20',en:'lavender',km:'ស្វាយព្រៃ',rom:'svay-prey'},
+],
+numbers:[
+{id:'NUM01',en:'one',km:'មួយ',rom:'muoy'},
+{id:'NUM02',en:'two',km:'ពីរ',rom:'pir'},
+{id:'NUM03',en:'three',km:'បី',rom:'bei'},
+{id:'NUM04',en:'four',km:'បួន',rom:'buon'},
+{id:'NUM05',en:'five',km:'ប្រាំ',rom:'pram'},
+{id:'NUM06',en:'six',km:'ប្រាំមួយ',rom:'pram-muoy'},
+{id:'NUM07',en:'seven',km:'ប្រាំពីរ',rom:'pram-pir'},
+{id:'NUM08',en:'eight',km:'ប្រាំបី',rom:'pram-bei'},
+{id:'NUM09',en:'nine',km:'ប្រាំបួន',rom:'pram-buon'},
+{id:'NUM10',en:'ten',km:'ដប់',rom:'dop'},
+{id:'NUM11',en:'eleven',km:'ដប់មួយ',rom:'dop-muoy'},
+{id:'NUM12',en:'twelve',km:'ដប់ពីរ',rom:'dop-pir'},
+{id:'NUM13',en:'thirteen',km:'ដប់បី',rom:'dop-bei'},
+{id:'NUM14',en:'fourteen',km:'ដប់បួន',rom:'dop-buon'},
+{id:'NUM15',en:'fifteen',km:'ដប់ប្រាំ',rom:'dop-pram'},
+{id:'NUM16',en:'sixteen',km:'ដប់ប្រាំមួយ',rom:'dop-pram-muoy'},
+{id:'NUM17',en:'seventeen',km:'ដប់ប្រាំពីរ',rom:'dop-pram-pir'},
+{id:'NUM18',en:'eighteen',km:'ដប់ប្រាំបី',rom:'dop-pram-bei'},
+{id:'NUM19',en:'nineteen',km:'ដប់ប្រាំបួន',rom:'dop-pram-buon'},
+{id:'NUM20',en:'twenty',km:'ម្ភៃ',rom:'m\'phey'},
+],
+travel:[
+{id:'TRV01',en:'airport',km:'ព្រលានយន្តហោះ',rom:'pre-lan-yon-hoh'},
+{id:'TRV02',en:'passport',km:'លិខិតឆ្លងដែន',rom:'li-khet-chhlang-daen'},
+{id:'TRV03',en:'ticket',km:'សំបុត្រ',rom:'som-bot'},
+{id:'TRV04',en:'hotel',km:'សណ្ឋាគារ',rom:'son-tha-kar'},
+{id:'TRV05',en:'luggage',km:'វ៉ាលី',rom:'va-li'},
+{id:'TRV06',en:'map',km:'ផែនទី',rom:'phaen-tei'},
+{id:'TRV07',en:'taxi',km:'តាក់ស៊ី',rom:'tak-si'},
+{id:'TRV08',en:'bus',km:'រថយន្ត',rom:'rot-yon'},
+{id:'TRV09',en:'train',km:'រថភ្លើង',rom:'rot-phleueng'},
+{id:'TRV10',en:'boat',km:'ទូក',rom:'tuk'},
+{id:'TRV11',en:'tourist',km:'ភ្ញៀវទេសចរ',rom:'phnyiev-tes-sa-chor'},
+{id:'TRV12',en:'visa',km:'វីសា',rom:'vi-sa'},
+{id:'TRV13',en:'customs',km:'គយ',rom:'koy'},
+{id:'TRV14',en:'departure',km:'ការចេញ',rom:'kar-chenh'},
+{id:'TRV15',en:'arrival',km:'ការមក',rom:'kar-mok'},
+{id:'TRV16',en:'journey',km:'ដំណើរ',rom:'dom-naer'},
+{id:'TRV17',en:'destination',km:'គោលដៅ',rom:'kol-dav'},
+{id:'TRV18',en:'sightseeing',km:'ការទស្សនា',rom:'kar-tos-sa-na'},
+{id:'TRV19',en:'guide',km:'មគ្គុទ្ទេសក៍',rom:'mok-ku-tes-sa'},
+{id:'TRV20',en:'reservation',km:'ការកក់',rom:'kar-kok'},
+],
+commerce:[
+{id:'COM01',en:'buy',km:'ទិញ',rom:'tinh'},
+{id:'COM02',en:'sell',km:'លក់',rom:'lok'},
+{id:'COM03',en:'price',km:'តម្លៃ',rom:'tom-lai'},
+{id:'COM04',en:'discount',km:'បញ្ចុះតម្លៃ',rom:'bon-choh-tom-lai'},
+{id:'COM05',en:'payment',km:'ការបង់ប្រាក់',rom:'kar-bong-brak'},
+{id:'COM06',en:'receipt',km:'វិក្កយបត្រ',rom:'vik-ka-ya-bat'},
+{id:'COM07',en:'exchange',km:'ការដូរ',rom:'kar-dor'},
+{id:'COM08',en:'bank',km:'ធនាគារ',rom:'the-na-kar'},
+{id:'COM09',en:'money',km:'លុយ',rom:'luy'},
+{id:'COM10',en:'savings',km:'ការសន្សំ',rom:'kar-son-som'},
+{id:'COM11',en:'investment',km:'ការវិនិយោគ',rom:'kar-vi-ni-yok'},
+{id:'COM12',en:'profit',km:'ប្រាក់ចំណេញ',rom:'brak-chom-nenh'},
+{id:'COM13',en:'tax',km:'ពន្ធ',rom:'pon'},
+{id:'COM14',en:'salary',km:'ប្រាក់ខែ',rom:'brak-khae'},
+{id:'COM15',en:'contract',km:'កិច្ចសន្យា',rom:'kech-son-nhea'},
+{id:'COM16',en:'budget',km:'ថវិកា',rom:'tha-vi-ka'},
+{id:'COM17',en:'loan',km:'ប្រាក់កម្ចី',rom:'brak-kom-chei'},
+{id:'COM18',en:'currency',km:'រូបិយបណ្ណ',rom:'ru-bi-ya-bon'},
+{id:'COM19',en:'merchandise',km:'ទំនិញ',rom:'tom-ninh'},
+{id:'COM20',en:'market',km:'ផ្សារ',rom:'psar'},
+],
+food:[
+{id:'FOD01',en:'rice',km:'បាយ',rom:'bay'},
+{id:'FOD02',en:'noodle',km:'មី',rom:'mei'},
+{id:'FOD03',en:'soup',km:'ស៊ុប',rom:'sup'},
+{id:'FOD04',en:'bread',km:'នំប៉័ង',rom:'nom-pang'},
+{id:'FOD05',en:'meat',km:'សាច់',rom:'sach'},
+{id:'FOD06',en:'chicken',km:'មាន់',rom:'moan'},
+{id:'FOD07',en:'vegetables',km:'បន្លែ',rom:'bon-lae'},
+{id:'FOD08',en:'fruit',km:'ផ្លែឈើ',rom:'phlae-chheu'},
+{id:'FOD09',en:'egg',km:'ពង',rom:'pong'},
+{id:'FOD10',en:'milk',km:'ទឹកដោះគោ',rom:'teuk-doh-ko'},
+{id:'FOD11',en:'coffee',km:'កាហ្វេ',rom:'ka-fei'},
+{id:'FOD12',en:'tea',km:'តែ',rom:'tae'},
+{id:'FOD13',en:'sugar',km:'ស្ករ',rom:'skor'},
+{id:'FOD14',en:'salt',km:'អំបិល',rom:'om-bel'},
+{id:'FOD15',en:'pepper',km:'ម្រេច',rom:'mrech'},
+{id:'FOD16',en:'oil',km:'ប្រេង',rom:'breng'},
+{id:'FOD17',en:'sauce',km:'ទឹកជ្រលក់',rom:'teuk-chro-lok'},
+{id:'FOD18',en:'dessert',km:'នំ',rom:'nom'},
+{id:'FOD19',en:'curry',km:'ការី',rom:'ka-ri'},
+{id:'FOD20',en:'fish sauce',km:'ទឹកត្រី',rom:'teuk-trey'},
+],
+family:[
+{id:'FAM01',en:'mother',km:'ម្ដាយ',rom:"m'day"},
+{id:'FAM02',en:'father',km:'ឪពុក',rom:'ov-puk'},
+{id:'FAM03',en:'brother',km:'បងប្រុស / ប្អូនប្រុស',rom:'bong-bros / b\'aon-bros'},
+{id:'FAM04',en:'sister',km:'បងស្រី / ប្អូនស្រី',rom:'bong-srei / b\'aon-srei'},
+{id:'FAM05',en:'grandfather',km:'តា',rom:'ta'},
+{id:'FAM06',en:'grandmother',km:'យាយ',rom:'yay'},
+{id:'FAM07',en:'aunt',km:'មីង / អា',rom:'ming / a'},
+{id:'FAM08',en:'uncle',km:'ពូ / ឪ',rom:'pu / ov'},
+{id:'FAM09',en:'cousin',km:'បងប្អូនជីដូន',rom:'bong-b\'aon-chi-don'},
+{id:'FAM10',en:'husband',km:'ប្ដី',rom:'b\'dei'},
+{id:'FAM11',en:'wife',km:'ប្រពន្ធ',rom:'bra-pon'},
+{id:'FAM12',en:'son',km:'កូនប្រុស',rom:'kon-bros'},
+{id:'FAM13',en:'daughter',km:'កូនស្រី',rom:'kon-srei'},
+{id:'FAM14',en:'baby',km:'ទារក',rom:'ta-rak'},
+{id:'FAM15',en:'grandchild',km:'ចៅ',rom:'chav'},
+{id:'FAM16',en:'nephew',km:'ក្មួយប្រុស',rom:'k\'muoy-bros'},
+{id:'FAM17',en:'niece',km:'ក្មួយស្រី',rom:'k\'muoy-srei'},
+{id:'FAM18',en:'parent',km:'មាតាបិតា',rom:'mea-ta-bi-ta'},
+{id:'FAM19',en:'sibling',km:'បងប្អូន',rom:'bong-b\'aon'},
+{id:'FAM20',en:'relative',km:'ញាតិ',rom:'nheat'},
+],
+school:[
+{id:'SCH01',en:'teacher',km:'គ្រូ',rom:'kru'},
+{id:'SCH02',en:'student',km:'សិស្ស',rom:'ses'},
+{id:'SCH03',en:'classroom',km:'ថ្នាក់រៀន',rom:'thnak-rien'},
+{id:'SCH04',en:'homework',km:'កិច្ចការផ្ទះ',rom:'kech-kar-phtah'},
+{id:'SCH05',en:'exam',km:'ប្រឡង',rom:'bra-long'},
+{id:'SCH06',en:'textbook',km:'សៀវភៅ',rom:'siev-phov'},
+{id:'SCH07',en:'pencil',km:'ខ្មៅដៃ',rom:'khmao-dai'},
+{id:'SCH08',en:'notebook',km:'សៀវភៅកត់',rom:'siev-phov-kot'},
+{id:'SCH09',en:'library',km:'បណ្ណាគារ',rom:'bon-na-kar'},
+{id:'SCH10',en:'cafeteria',km:'ភោជនីយដ្ឋាន',rom:'pho-cha-ni-ya-than'},
+{id:'SCH11',en:'playground',km:'វាលលំហែ',rom:'val-lom-hae'},
+{id:'SCH12',en:'principal',km:'នាយក',rom:'nea-yok'},
+{id:'SCH13',en:'mathematics',km:'គណិតវិទ្យា',rom:'ko-nit-vit-tea'},
+{id:'SCH14',en:'science',km:'វិទ្យាសាស្ត្រ',rom:'vit-tea-sas'},
+{id:'SCH15',en:'history',km:'ប្រវត្តិ',rom:'bra-vat'},
+{id:'SCH16',en:'English',km:'អង់គ្លេស',rom:'ang-klei'},
+{id:'SCH17',en:'art',km:'សិល្បៈ',rom:'sel-pak'},
+{id:'SCH18',en:'lesson',km:'មេរៀន',rom:'mei-rien'},
+{id:'SCH19',en:'grade',km:'ថ្នាក់',rom:'thnak'},
+{id:'SCH20',en:'graduation',km:'ពិធីបញ្ចប់',rom:'pi-thi-bon-chob'},
+],
+transportation:[
+{id:'TRP01',en:'car',km:'ឡាន',rom:'lan'},
+{id:'TRP02',en:'bus',km:'រថយន្ត',rom:'rot-yon'},
+{id:'TRP03',en:'train',km:'រថភ្លើង',rom:'rot-phleueng'},
+{id:'TRP04',en:'airplane',km:'យន្តហោះ',rom:'yon-hoh'},
+{id:'TRP05',en:'bicycle',km:'កង់',rom:'kong'},
+{id:'TRP06',en:'motorcycle',km:'មូតូ',rom:'mo-to'},
+{id:'TRP07',en:'boat',km:'ទូក',rom:'tuk'},
+{id:'TRP08',en:'taxi',km:'តាក់ស៊ី',rom:'tak-si'},
+{id:'TRP09',en:'subway',km:'រថភ្លើងក្រោម',rom:'rot-phleueng-kraom'},
+{id:'TRP10',en:'helicopter',km:'ហេលីកូប្ទែរ',rom:'hei-li-kop-tae'},
+{id:'TRP11',en:'truck',km:'ឡានដឹកទំនិញ',rom:'lan-deuk-tom-ninh'},
+{id:'TRP12',en:'ambulance',km:'រថពេទ្យ',rom:'rot-pet'},
+{id:'TRP13',en:'ship',km:'នាវា',rom:'nea-va'},
+{id:'TRP14',en:'van',km:'វ៉ាន',rom:'van'},
+{id:'TRP15',en:'scooter',km:'ស្គូទ័រ',rom:'sku-tor'},
+{id:'TRP16',en:'ferry',km:'នាវាឆ្លងទន្លេ',rom:'nea-va-chhlang-ton-lei'},
+{id:'TRP17',en:'tractor',km:'ឡានត្រាក់ទ័រ',rom:'lan-trak-tor'},
+{id:'TRP18',en:'rocket',km:'រ៉ុករ៉ែត',rom:'rok-raet'},
+{id:'TRP19',en:'cable car',km:'រទ្ទេះខ្សែ',rom:'rot-teh-khsae'},
+{id:'TRP20',en:'walking',km:'ដើរ',rom:'daer'},
+],
+clothing:[
+{id:'CLO01',en:'shirt',km:'អាវ',rom:'av'},
+{id:'CLO02',en:'pants',km:'ខោ',rom:'khao'},
+{id:'CLO03',en:'dress',km:'សំពត់',rom:'som-pot'},
+{id:'CLO04',en:'shoes',km:'ស្បែកជើង',rom:'spae-cheuong'},
+{id:'CLO05',en:'hat',km:'មួក',rom:'muok'},
+{id:'CLO06',en:'jacket',km:'អាវធំ',rom:'av-thom'},
+{id:'CLO07',en:'socks',km:'រ៉ែស្បែកជើង',rom:'rae-spae-cheuong'},
+{id:'CLO08',en:'tie',km:'领带',rom:'link-dai'},
+{id:'CLO09',en:'belt',km:'ខ្សែក្រវាត់',rom:'khsae-kro-vat'},
+{id:'CLO10',en:'skirt',km:'សំពត់',rom:'som-pot'},
+{id:'CLO11',en:'coat',km:'អាវក្រៅ',rom:'av-krav'},
+{id:'CLO12',en:'gloves',km:'ស្រោមមដៃ',rom:'srom-dai'},
+{id:'CLO13',en:'scarf',km:'ក្រវាត់ក',rom:'kro-vat-ko'},
+{id:'CLO14',en:'boots',km:'ស្បែកជើងយូរ',rom:'spae-cheuong-yur'},
+{id:'CLO15',en:'sandals',km:'ស្បែកជើងរ',rom:'spae-cheuong-ra'},
+{id:'CLO16',en:'pajamas',km:'អាវគេង',rom:'av-keng'},
+{id:'CLO17',en:'uniform',km:'ព្ទក់ស',rom:'ptok-sa'},
+{id:'CLO18',en:'swimsuit',km:'ខោអាវហែលទឹក',rom:'khao-av-hael-teuk'},
+{id:'CLO19',en:'raincoat',km:'អាវភ្លៀង',rom:'av-phlieng'},
+{id:'CLO20',en:'underwear',km:'ខោជើង',rom:'khao-cheuong'},
+],
+greetings:[
+{id:'GRT01',en:'hello',km:'សួស្ដី',rom:'suos-dei',maleKm:'សួស្ដីបាទ',femaleKm:'សួស្ដីចាស',genderNote:'Add បាទ (bat) for male, ចាស (chas) for female'},
+{id:'GRT02',en:'goodbye',km:'លាហើយ',rom:'lea-haoy',maleKm:'លាហើយបាទ',femaleKm:'លាហើយចាស',genderNote:'Add polite particle at end'},
+{id:'GRT03',en:'thank you',km:'អរគុណ',rom:'or-kun',maleKm:'អរគុណបាទ',femaleKm:'អរគុណចាស',genderNote:'Add polite particle'},
+{id:'GRT04',en:'please',km:'សូម',rom:'som'},
+{id:'GRT05',en:'sorry',km:'សូមទោស',rom:'som-toas',maleKm:'សូមទោសបាទ',femaleKm:'សូមទោសចាស',genderNote:'Add polite particle'},
+{id:'GRT06',en:'excuse me',km:'សូមទោស',rom:'som-toas'},
+{id:'GRT07',en:'yes',km:'',rom:'',maleKm:'បាទ',femaleKm:'ចាស',maleRom:'bat',femaleRom:'chas',genderNote:'YES is gender-specific: males say បាទ (bat), females say ចាស (chas)'},
+{id:'GRT08',en:'no',km:'ទេ',rom:'tei'},
+{id:'GRT09',en:'how are you',km:'សុខសប្បាយទេ?',rom:'sok-sab-bay-tei?',maleKm:'សុខសប្បាយទេបាទ?',femaleKm:'សុខសប្បាយទេចាស?',genderNote:'Add polite particle'},
+{id:'GRT10',en:'good morning',km:'អរុណសួស្ដី',rom:'a-run-suos-dei'},
+{id:'GRT11',en:'good afternoon',km:'ទិវាសួស្ដី',rom:'ti-va-suos-dei'},
+{id:'GRT12',en:'good evening',km:'សាយណ្ហសួស្ដី',rom:'say-no-suos-dei'},
+{id:'GRT13',en:'good night',km:'រាត្រីសួស្ដី',rom:'rea-tri-suos-dei'},
+{id:'GRT14',en:'welcome',km:'សូមស្វាគមន៍',rom:'som-sva-kom'},
+{id:'GRT15',en:'nice to meet you',km:'រីករាយដែលបានស្គាល់',rom:'rik-ray-dael-ban-skoal'},
+{id:'GRT16',en:'what is your name',km:'អ្នកឈ្មោះអ្វី?',rom:'neak-chhmoh-a-vei?'},
+{id:'GRT17',en:'my name is',km:'ខ្ញុំឈ្មោះ',rom:'kh\'nyom-chhmoh',maleKm:'ខ្ញុំបាទឈ្មោះ',femaleKm:'ខ្ញុំចាសឈ្មោះ',genderNote:'Males add បាទ, females add ចាស after ខ្ញុំ'},
+{id:'GRT18',en:'see you later',km:'ជួបគ្នាពេលក្រោយ',rom:'chuob-knea-pel-kraoy'},
+{id:'GRT19',en:'happy birthday',km:'រីករាយថ្ងៃកំណើត',rom:'rik-ray-thngai-kom-naet'},
+{id:'GRT20',en:'congratulations',km:'អបអរសាទរ',rom:'ap-or-sa-tor'},
+],
+health:[
+{id:'HLT01',en:'doctor',km:'វេជ្ជបណ្ឌិត',rom:'veach-cha-bon-det'},
+{id:'HLT02',en:'hospital',km:'មន្ទីរពេទ្យ',rom:'mon-tir-pet'},
+{id:'HLT03',en:'medicine',km:'ថ្នាំ',rom:'thnam'},
+{id:'HLT04',en:'pain',km:'ឈឺ',rom:'chheu'},
+{id:'HLT05',en:'fever',km:'គ្រុនក្ដៅ',rom:'krun-kdav'},
+{id:'HLT06',en:'headache',km:'ឈឺក្បាល',rom:'chheu-kbal'},
+{id:'HLT07',en:'cough',km:'កា',rom:'ka'},
+{id:'HLT08',en:'cold',km:'ជំងឺផ្ដាស',rom:'chom-ngeu-phdas'},
+{id:'HLT09',en:'allergy',km:'អាឡែហ្ស',rom:'a-laesh'},
+{id:'HLT10',en:'surgery',km:'ការវះកាត់',rom:'kar-vea-kat'},
+{id:'HLT11',en:'nurse',km:'គ្រូពេទ្យ',rom:'kru-pet'},
+{id:'HLT12',en:'pharmacy',km:'ឱសថស្ថាន',rom:'o-sa-tha-sthan'},
+{id:'HLT13',en:'prescription',km:'របស់ពេទ្យ',rom:'ro-bos-pet'},
+{id:'HLT14',en:'blood',km:'ឈាម',rom:'chheam'},
+{id:'HLT15',en:'heart',km:'បេះដូង',rom:'beh-dong'},
+{id:'HLT16',en:'lung',km:'សួត',rom:'suot'},
+{id:'HLT17',en:'bone',km:'ឆ្អឹង',rom:'chh\'aeng'},
+{id:'HLT18',en:'muscle',km:'សាច់ដុំ',rom:'sach-dom'},
+{id:'HLT19',en:'vitamin',km:'វីតាមីន',rom:'vi-ta-min'},
+{id:'HLT20',en:'exercise',km:'ហាត់ប្រាណ',rom:'hat-bran'},
+],
+technology:[
+{id:'TEC01',en:'computer',km:'កុំព្យូទ័រ',rom:'kom-pyu-tor'},
+{id:'TEC02',en:'phone',km:'ទូរស័ព្ទ',rom:'tu-ra-sap'},
+{id:'TEC03',en:'internet',km:'អ៊ីនធឺណិត',rom:'in-theu-net'},
+{id:'TEC04',en:'email',km:'អ៊ីម៉ែល',rom:'i-mael'},
+{id:'TEC05',en:'software',km:'កម្មវិធី',rom:'kom-vi-thi'},
+{id:'TEC06',en:'app',km:'កម្មវិធីទូរស័ព្ទ',rom:'kom-vi-thi-tu-ra-sap'},
+{id:'TEC07',en:'website',km:'គេហទំព័រ',rom:'ke-ha-tom-por'},
+{id:'TEC08',en:'data',km:'ទិន្នន័យ',rom:'tin-na-nei'},
+{id:'TEC09',en:'network',km:'បណ្ដាញ',rom:'bon-danj'},
+{id:'TEC10',en:'wifi',km:'វ៉ាយហ្វាយ',rom:'vai-fai'},
+{id:'TEC11',en:'battery',km:'ថ្ម',rom:'thom'},
+{id:'TEC12',en:'screen',km:'អេក្រង់',rom:'ei-krong'},
+{id:'TEC13',en:'keyboard',km:'ក្ដារចុច',rom:'k\'dar-choh'},
+{id:'TEC14',en:'camera',km:'ម៉ាស៊ីនថត',rom:'ma-sin-thot'},
+{id:'TEC15',en:'printer',km:'ម៉ាស៊ីនបោះពុម្ព',rom:'ma-sin-boh-pum'},
+{id:'TEC16',en:'robot',km:'រូបយន្ត',rom:'rup-yon'},
+{id:'TEC17',en:'artificial intelligence',km:'ប្រាជ្ញាសិប្ប',rom:'bra-chhenh-sip-pa'},
+{id:'TEC18',en:'social media',km:'បណ្ដាញសង្គម',rom:'bon-danj-song-kom'},
+{id:'TEC19',en:'cloud',km:'ពពក',rom:'po-pok'},
+{id:'TEC20',en:'streaming',km:'ចរន្ត',rom:'cha-ron'},
+]
+};
+
+const CATEGORIES = [
+{key:'colors',name:'Colors',icon:'🎨'},
+{key:'numbers',name:'Numbers',icon:'🔢'},
+{key:'travel',name:'Travel',icon:'✈️'},
+{key:'commerce',name:'Commerce',icon:'💰'},
+{key:'food',name:'Food',icon:'🍜'},
+{key:'family',name:'Family',icon:'👨‍👩‍👧'},
+{key:'school',name:'School',icon:'🏫'},
+{key:'transportation',name:'Transportation',icon:'🚗'},
+{key:'clothing',name:'Clothing',icon:'👗'},
+{key:'greetings',name:'Greetings',icon:'👋'},
+{key:'health',name:'Health',icon:'🏥'},
+{key:'technology',name:'Technology',icon:'💻'}
+];
+
+// Khmer consonants
+const CONSONANTS = [
+{kh:'ក',rom:'ka',name:'ka',class:'1st'},
+{kh:'ខ',rom:'kha',name:'kha',class:'2nd'},
+{kh:'គ',rom:'ko',name:'ko',class:'2nd'},
+{kh:'ឃ',rom:'kho',name:'kho',class:'2nd'},
+{kh:'ង',rom:'ngo',name:'ngo',class:'2nd'},
+{kh:'ច',rom:'cha',name:'cha',class:'1st'},
+{kh:'ឆ',rom:'chha',name:'chha',class:'1st'},
+{kh:'ជ',rom:'cho',name:'cho',class:'2nd'},
+{kh:'ឈ',rom:'chho',name:'chho',class:'2nd'},
+{kh:'ញ',rom:'nho',name:'nho',class:'2nd'},
+{kh:'ដ',rom:'da',name:'da',class:'1st'},
+{kh:'ឋ',rom:'tha',name:'tha',class:'1st'},
+{kh:'ឌ',rom:'do',name:'do',class:'2nd'},
+{kh:'ឍ',rom:'tho',name:'tho',class:'2nd'},
+{kh:'ណ',rom:'na',name:'na',class:'1st'},
+{kh:'ត',rom:'ta',name:'ta',class:'1st'},
+{kh:'ថ',rom:'tha',name:'tha',class:'1st'},
+{kh:'ទ',rom:'to',name:'to',class:'2nd'},
+{kh:'ធ',rom:'tho',name:'tho',class:'2nd'},
+{kh:'ន',rom:'no',name:'no',class:'2nd'},
+{kh:'ប',rom:'ba',name:'ba',class:'1st'},
+{kh:'ផ',rom:'pha',name:'pha',class:'1st'},
+{kh:'ព',rom:'po',name:'po',class:'2nd'},
+{kh:'ភ',rom:'pho',name:'pho',class:'2nd'},
+{kh:'ម',rom:'mo',name:'mo',class:'2nd'},
+{kh:'យ',rom:'yo',name:'yo',class:'2nd'},
+{kh:'រ',rom:'ro',name:'ro',class:'2nd'},
+{kh:'ល',rom:'lo',name:'lo',class:'2nd'},
+{kh:'វ',rom:'vo',name:'vo',class:'2nd'},
+{kh:'ស',rom:'sa',name:'sa',class:'1st'},
+{kh:'ហ',rom:'ha',name:'ha',class:'1st'},
+{kh:'ឡ',rom:'la',name:'la',class:'1st'},
+{kh:'អ',rom:'a',name:'a (glottal)',class:'1st'}
+];
+
+const VOWELS = [
+{kh:'ា',rom:'aa',ex:'ការ (kar)'},
+{kh:'ិ',rom:'i (short)',ex:'ក្រិន'},
+{kh:'ី',rom:'ii (long)',ex:'ខ្មែរ'},
+{kh:'ឹ',rom:'eu (short)',ex:''},
+{kh:'ឺ',rom:'eu (long)',ex:''},
+{kh:'ុ',rom:'u (short)',ex:'ពុ'},
+{kh:'ូ',rom:'oo (long)',ex:'ខ្ញុំ'},
+{kh:'ួ',rom:'ua',ex:'ប្ដួរ'},
+{kh:'ើ',rom:'er/oe',ex:'ចើន'},
+{kh:'ឿ',rom:'eu-e',ex:''},
+{kh:'ៀ',rom:'ie',ex:'ៀ'},
+{kh:'េ',rom:'ei/e',ex:'សេ'},
+{kh:'ែ',rom:'ae',ex:'ខែ'},
+{kh:'ៃ',rom:'ai',ex:'ៃ'},
+{kh:'ោ',rom:'o/ao',ex:'ោ'},
+{kh:'ៅ',rom:'au/ow',ex:'ៅ'},
+{kh:'ំ',rom:'m (nasal)',ex:'ខំ'},
+{kh:'ះ',rom:'h (final)',ex:'ករះ'},
+{kh:'ៈ',rom:'ah (short)',ex:''}
+];
+
+const KH_NUMBERS = [
+{arab:'0',kh:'០',rom:'soun',word:'soun'},
+{arab:'1',kh:'១',rom:'muoy',word:'muoy'},
+{arab:'2',kh:'២',rom:'pir',word:'pir'},
+{arab:'3',kh:'៣',rom:'bei',word:'bei'},
+{arab:'4',kh:'៤',rom:'buon',word:'buon'},
+{arab:'5',kh:'៥',rom:'pram',word:'pram'},
+{arab:'6',kh:'៦',rom:'pram muoy',word:'pram muoy'},
+{arab:'7',kh:'៧',rom:'pram pir',word:'pram pir'},
+{arab:'8',kh:'៨',rom:'pram bei',word:'pram bei'},
+{arab:'9',kh:'៩',rom:'pram buon',word:'pram buon'},
+{arab:'10',kh:'១០',rom:'dop',word:'dop'},
+{arab:'20',kh:'២០',rom:"m'phey",word:"m'phey"},
+{arab:'30',kh:'៣០',rom:'sam sep',word:'sam sep'},
+{arab:'40',kh:'៤០',rom:'saesep',word:'saesep'},
+{arab:'50',kh:'៥០',rom:'ha sep',word:'ha sep'},
+{arab:'100',kh:'១០០',rom:'muoy roi',word:'muoy roi'},
+{arab:'1000',kh:'១.០០០',rom:'muoy poan',word:'muoy poan'},
+{arab:'10000',kh:'១០.០០០',rom:'muoy moen',word:'muoy moen'},
+{arab:'100000',kh:'១០០.០០០',rom:'muoy saen',word:'muoy saen'},
+{arab:'1000000',kh:'១.០០០.០០០',rom:'muoy lean',word:'muoy lean'},
+];
+
+// ═══════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════
+const STATE = {
+  user: null,
+  isGuest: false,
+  currentTab: 'browse',
+  currentSection: null,  // 'grades' | 'categories' | 'grade-K' | 'cat-colors' etc
+  currentWordList: [],
+  currentGender: 'male',
+  progress: {},    // {wordId: true}
+  customWords: [], // user-added words
+  flashIndex: 0,
+  flashList: [],
+  learnTab: 'consonants',
+};
+
+// ═══════════════════════════════════════════════════════════
+//  INIT / AUTH
+// ═══════════════════════════════════════════════════════════
+function loginUser(){
+  const name = document.getElementById('inp-username').value.trim();
+  if(!name){ showToast('Please enter your name','error'); return; }
+  STATE.user = name;
+  STATE.isGuest = false;
+  loadProgress();
+  startApp();
+}
+function guestMode(){
+  STATE.user = 'Guest';
+  STATE.isGuest = true;
+  STATE.progress = {};
+  startApp();
+}
+function startApp(){
+  document.getElementById('screen-welcome').classList.remove('active');
+  document.getElementById('screen-welcome').style.display='none';
+  document.getElementById('screen-main').classList.add('active');
+  document.getElementById('screen-main').style.display='flex';
+  document.getElementById('user-chip-hdr').textContent = STATE.isGuest ? '👤 Guest' : '👤 '+STATE.user;
+  switchTab('browse', document.querySelector('[data-tab="browse"]'));
+}
+function exitApp(){
+  if(!confirm('Exit to welcome screen?')) return;
+  document.getElementById('screen-main').classList.remove('active');
+  document.getElementById('screen-main').style.display='none';
+  document.getElementById('screen-welcome').classList.add('active');
+  document.getElementById('screen-welcome').style.display='flex';
+  STATE.user=null; STATE.isGuest=false; STATE.progress={}; STATE.customWords=[];
+}
+
+// ═══════════════════════════════════════════════════════════
+//  PROGRESS
+// ═══════════════════════════════════════════════════════════
+function loadProgress(){
+  if(STATE.isGuest) return;
+  const saved = localStorage.getItem('kh_progress_'+STATE.user);
+  STATE.progress = saved ? JSON.parse(saved) : {};
+  const cw = localStorage.getItem('kh_custom_'+STATE.user);
+  STATE.customWords = cw ? JSON.parse(cw) : [];
+}
+function saveProgress(){
+  if(STATE.isGuest) return;
+  localStorage.setItem('kh_progress_'+STATE.user, JSON.stringify(STATE.progress));
+  localStorage.setItem('kh_custom_'+STATE.user, JSON.stringify(STATE.customWords));
+}
+function toggleLearned(wordId){
+  if(STATE.isGuest){ showToast('Login to save progress','error'); return; }
+  STATE.progress[wordId] = !STATE.progress[wordId];
+  if(!STATE.progress[wordId]) delete STATE.progress[wordId];
+  saveProgress();
+  showToast(STATE.progress[wordId]===undefined ? 'Removed from learned' : '✅ Marked as learned!', 'success');
+}
+function isLearned(id){ return !!STATE.progress[id]; }
+function learnedCount(){ return Object.keys(STATE.progress).length; }
+
+// ═══════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function switchTab(tab, el){
+  STATE.currentTab = tab;
+  STATE.currentSection = null;
+  document.querySelectorAll('.bot-item').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('hdr-back').style.display='none';
+  document.getElementById('hdr-title-text').innerHTML='<span class="hdr-title">📚 Khmer Dictionary <span class="hdr-km">វចនានុក្រម</span></span>';
+  renderTab(tab);
+}
+function goBack(){
+  if(STATE.currentSection && STATE.currentSection.startsWith('grade-')){
+    renderBrowse(); STATE.currentSection='grades';
+  } else if(STATE.currentSection && STATE.currentSection.startsWith('cat-')){
+    renderBrowse(); STATE.currentSection='categories';
+  } else {
+    switchTab(STATE.currentTab, document.querySelector(`[data-tab="${STATE.currentTab}"]`));
+  }
+}
+function setHeader(title, showBack){
+  document.getElementById('hdr-title-text').innerHTML = `<span class="hdr-title">${title}</span>`;
+  document.getElementById('hdr-back').style.display = showBack ? 'inline-flex' : 'none';
+}
+function renderTab(tab){
+  const c = document.getElementById('main-content');
+  if(tab==='browse') renderBrowse();
+  else if(tab==='translate') renderTranslate();
+  else if(tab==='learn') renderLearn();
+  else if(tab==='progress') renderProgress();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  BROWSE TAB
+// ═══════════════════════════════════════════════════════════
+function renderBrowse(){
+  const c = document.getElementById('main-content');
+  c.innerHTML = `
+    <div class="nav-tabs">
+      <button class="nav-tab ${STATE.currentSection==='categories'?'':'active'}" id="tab-grades" onclick="showGrades()">🎓 Grade Levels</button>
+      <button class="nav-tab ${STATE.currentSection==='categories'?'active':''}" id="tab-cats" onclick="showCategories()">📂 Categories</button>
+    </div>
+    <div id="browse-sub"></div>
+  `;
+  if(STATE.currentSection==='categories') showCategories();
+  else showGrades();
+}
+
+function showGrades(){
+  STATE.currentSection='grades';
+  document.getElementById('tab-grades').classList.add('active');
+  document.getElementById('tab-cats').classList.remove('active');
+  const grades = ['K','1','2','3','4','5','6','7','8','9','10','11','12'];
+  const gradeLabels = {K:'Kindergarten','1':'1st Grade','2':'2nd Grade','3':'3rd Grade','4':'4th Grade','5':'5th Grade','6':'6th Grade','7':'7th Grade','8':'8th Grade','9':'9th Grade','10':'10th Grade','11':'11th Grade','12':'12th Grade'};
+  let html = '<div class="card-grid">';
+  for(const g of grades){
+    const words = getAllWordsForGrade(g);
+    const learned = words.filter(w=>isLearned(w.id)).length;
+    const pct = Math.round((learned/words.length)*100);
+    html += `<div class="grade-card ${pct>0?'has-progress':''}" onclick="showWordList('grade','${g}')">
+      <div class="gn">${g}</div>
+      <div class="gl">${gradeLabels[g]}</div>
+      <div class="gp"><div class="gp-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:.68rem;color:var(--text-light);margin-top:4px">${learned}/${words.length} learned</div>
+    </div>`;
+  }
+  html += '</div>';
+  document.getElementById('browse-sub').innerHTML = html;
+}
+
+function showCategories(){
+  STATE.currentSection='categories';
+  document.getElementById('tab-grades').classList.remove('active');
+  document.getElementById('tab-cats').classList.add('active');
+  let html = '<div class="card-grid">';
+  for(const cat of CATEGORIES){
+    const words = getAllWordsForCat(cat.key);
+    const learned = words.filter(w=>isLearned(w.id)).length;
+    html += `<div class="cat-card" onclick="showWordList('cat','${cat.key}')">
+      <div class="ci">${cat.icon}</div>
+      <div class="cn">${cat.name}</div>
+      <div style="font-size:.68rem;color:var(--text-light);margin-top:4px">${learned}/${words.length} learned</div>
+    </div>`;
+  }
+  html += '</div>';
+  document.getElementById('browse-sub').innerHTML = html;
+}
+
+function getAllWordsForGrade(g){
+  const base = GRADE_WORDS[g] || [];
+  const custom = STATE.customWords.filter(w=>w.grade===g);
+  return [...base,...custom];
+}
+function getAllWordsForCat(key){
+  const base = CAT_WORDS[key] || [];
+  const custom = STATE.customWords.filter(w=>w.category===key);
+  return [...base,...custom];
+}
+
+function showWordList(type, key){
+  let words, title, icon;
+  if(type==='grade'){
+    words = getAllWordsForGrade(key);
+    const labels={K:'Kindergarten',1:'1st',2:'2nd',3:'3rd',4:'4th',5:'5th',6:'6th',7:'7th',8:'8th',9:'9th',10:'10th',11:'11th',12:'12th'};
+    title = `🎓 Grade ${key} — ${labels[key]||''}`;
+    STATE.currentSection='grade-'+key;
+  } else {
+    words = getAllWordsForCat(key);
+    const cat = CATEGORIES.find(c=>c.key===key);
+    title = `${cat.icon} ${cat.name}`;
+    STATE.currentSection='cat-'+key;
+  }
+  STATE.currentWordList = words;
+  setHeader(title, true);
+
+  const c = document.getElementById('main-content');
+  c.innerHTML = `
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" placeholder="Search words..." id="word-search" oninput="filterWords(this.value)">
+    </div>
+    <div class="sec-hdr">
+      <div class="sec-title">${title} <span class="badge badge-blue">${words.length}</span></div>
+      <button class="btn btn-accent btn-sm" onclick="openAddWord('${type==='grade'?'grade':'cat'}','${key}')">➕ Add</button>
+    </div>
+    <div id="word-list"></div>
+  `;
+  renderWordCards(words);
+}
+
+function filterWords(q){
+  const filtered = STATE.currentWordList.filter(w=>
+    w.en.toLowerCase().includes(q.toLowerCase()) ||
+    w.km.includes(q) ||
+    (w.rom&&w.rom.toLowerCase().includes(q.toLowerCase()))
+  );
+  renderWordCards(filtered);
+}
+
+function renderWordCards(words){
+  const el = document.getElementById('word-list');
+  if(!el) return;
+  if(!words.length){
+    el.innerHTML = '<div class="empty-state"><div class="ei">🔍</div><div>No words found</div></div>';
+    return;
+  }
+  el.innerHTML = words.map((w,i)=>`
+    <div class="word-card ${isLearned(w.id)?'learned':''}" onclick="openWordDetail('${w.id}')">
+      <div class="word-num">${i+1}</div>
+      <div class="we">${w.en}${w.custom?'<span class="custom-badge">custom</span>':''}</div>
+      <div class="word-right">
+        <div class="wk">${getDisplayKm(w)}</div>
+        <div class="wr">${w.rom||''}</div>
+        ${isLearned(w.id)?'<div class="learned-badge">✓ learned</div>':''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function getDisplayKm(w){
+  if(w.maleKm||w.femaleKm) return STATE.currentGender==='male'?(w.maleKm||w.km):(w.femaleKm||w.km);
+  return w.km||'—';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  WORD DETAIL MODAL
+// ═══════════════════════════════════════════════════════════
+function findWordById(id){
+  // Search all grade words
+  for(const g of Object.values(GRADE_WORDS)){
+    const f=g.find(w=>w.id===id); if(f) return f;
+  }
+  // Search all category words
+  for(const c of Object.values(CAT_WORDS)){
+    const f=c.find(w=>w.id===id); if(f) return f;
+  }
+  // Custom words
+  return STATE.customWords.find(w=>w.id===id);
+}
+
+function openWordDetail(id){
+  const w = findWordById(id);
+  if(!w) return;
+  document.getElementById('wm-english').textContent = '📖 '+w.en;
+  const hasGender = w.maleKm || w.femaleKm;
+  const mKm = w.maleKm||w.km;
+  const fKm = w.femaleKm||w.km;
+  const mRom = w.maleRom||w.rom||'';
+  const fRom = w.femaleRom||w.rom||'';
+
+  let html = `
+    <div class="trans-box">
+      <div style="font-size:.75rem;color:var(--text-light);margin-bottom:6px">KHMER TRANSLATION • ខ្មែរ</div>`;
+  if(hasGender){
+    html += `
+      <div class="gender-box">
+        <div class="gender-row">
+          <span class="gbadge male">♂ Male</span>
+          <div>
+            <div class="gender-km">${mKm}</div>
+            <div class="gender-rom">${mRom}</div>
+          </div>
+          <button class="aud-btn" onclick="playKhmerMale('${escQ(mKm)}',event)">🔊 ♂</button>
+        </div>
+        <div class="gender-row">
+          <span class="gbadge female">♀ Female</span>
+          <div>
+            <div class="gender-km">${fKm}</div>
+            <div class="gender-rom">${fRom}</div>
+          </div>
+          <button class="aud-btn fem" onclick="playKhmerFemaleBtn('${escQ(fKm)}',event)">🔊 ♀</button>
+        </div>
+      </div>`;
+    if(w.genderNote){
+      html += `<div class="info-box">ℹ️ <strong>Gender Note:</strong> ${w.genderNote}</div>`;
+    }
+  } else {
+    html += `
+      <div class="km-text">${w.km||'—'}</div>
+      <div class="rom-text">${w.rom||''}</div>`;
+  }
+  html += `</div>`;
+
+  html += `
+    <div class="audio-row">
+      <button class="aud-btn eng" onclick="playEnglishAudio('${escQ(w.en)}',event)">🔊 English</button>
+      ${!hasGender?`<button class="aud-btn" onclick="playKhmerMale('${escQ(w.km)}',event)">🔊 Khmer ♂</button>
+      <button class="aud-btn fem" onclick="playKhmerFemaleBtn('${escQ(fKm)}',event)">🔊 Khmer ♀</button>`:''}
+    </div>
+    <div style="margin-top:10px">
+      <div class="info-box">
+        <strong>📝 English:</strong> ${w.en}<br>
+        <strong>🇰🇭 Khmer:</strong> ${w.km||'—'}<br>
+        <strong>🔤 Romanized:</strong> <em>${w.rom||'—'}</em>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn ${isLearned(w.id)?'btn-danger':'btn-primary'} btn-sm" onclick="toggleLearned('${w.id}');closeModal('word-modal');rebuildList()">
+        ${isLearned(w.id)?'❌ Remove from Learned':'✅ Mark as Learned'}
+      </button>
+    </div>
+  `;
+  document.getElementById('wm-body').innerHTML = html;
+  openModal('word-modal');
+}
+
+function rebuildList(){
+  if(STATE.currentWordList.length) renderWordCards(STATE.currentWordList);
+}
+
+function escQ(s){ return (s||'').replace(/'/g,"\\'"); }
+
+// ═══════════════════════════════════════════════════════════
+//  AUDIO ENGINE
+//  Priority:
+//   1. Netlify serverless proxy  → guaranteed on Netlify deployments
+//   2. Web Speech API (km-KH)    → Chrome Android / devices with Khmer pack
+//   3. WSA lang-hint fallback    → some browsers attempt lang without a listed voice
+//  Gender is handled by Web Audio API playbackRate (lower = male, higher = female)
+// ═══════════════════════════════════════════════════════════
+
+// AbortSignal.timeout polyfill for older browsers
+if(!AbortSignal.timeout){
+  AbortSignal.timeout = ms => { const c=new AbortController(); setTimeout(()=>c.abort(),ms); return c.signal; };
+}
+
+// Web Audio API context for pitch/rate control
+let _audioCtx = null;
+let _currentSrc = null;
+let currentAudio = null; // kept for stopAudio compat
+
+function getAudioCtx(){
+  if(!_audioCtx || _audioCtx.state==='closed')
+    _audioCtx = new(window.AudioContext||window.webkitAudioContext)();
+  return _audioCtx;
+}
+
+/**
+ * Decode an ArrayBuffer and play it with the Web Audio API.
+ * playbackRate < 1 = slower+lower (male), > 1 = faster+higher (female).
+ */
+async function playBuffer(arrayBuf, playbackRate){
+  const ctx = getAudioCtx();
+  if(ctx.state==='suspended') await ctx.resume();
+  const decoded = await ctx.decodeAudioData(arrayBuf);
+  if(_currentSrc){ try{ _currentSrc.stop(); }catch(e){} }
+  _currentSrc = ctx.createBufferSource();
+  _currentSrc.buffer = decoded;
+  _currentSrc.playbackRate.value = playbackRate;
+  _currentSrc.connect(ctx.destination);
+  _currentSrc.start(0);
+}
+
+// Pre-load voice list (browsers load voices asynchronously)
+let _voices = [];
+function loadVoices(){
+  return new Promise(resolve=>{
+    const v=speechSynthesis.getVoices();
+    if(v.length){ _voices=v; resolve(v); return; }
+    speechSynthesis.onvoiceschanged=()=>{ _voices=speechSynthesis.getVoices(); resolve(_voices); };
+    setTimeout(()=>{ _voices=speechSynthesis.getVoices(); resolve(_voices); },1500);
+  });
+}
+loadVoices();
+
+/**
+ * Main Khmer audio function.
+ * @param {string} text
+ * @param {'male'|'female'|MouseEvent} genderOrEvt
+ */
+async function playKhmerAudio(text, genderOrEvt){
+  const isMale = (typeof genderOrEvt==='string') ? genderOrEvt!=='female' : STATE.currentGender!=='female';
+  if(genderOrEvt && typeof genderOrEvt==='object' && genderOrEvt.stopPropagation) genderOrEvt.stopPropagation();
+  if(!text||text==='—') return;
+  stopAudio();
+
+  // playbackRate: 0.82 = lower pitch/speed (male), 1.15 = higher (female)
+  const pbRate = isMale ? 0.82 : 1.15;
+
+  // ───────────────────────────────────────────────────────────────────
+  // METHOD 1 — Netlify serverless proxy (guaranteed when deployed on Netlify)
+  //   The function fetches Google TTS server-side, spoofing the Referer header,
+  //   so hotlink blocking is bypassed. Returns raw MP3 bytes.
+  // ───────────────────────────────────────────────────────────────────
+  try{
+    const fnUrl = `/.netlify/functions/tts?text=${encodeURIComponent(text)}&lang=km`;
+    const resp  = await fetch(fnUrl,{ signal: AbortSignal.timeout(6000) });
+    if(resp.ok){
+      const buf = await resp.arrayBuffer();
+      if(buf.byteLength > 500){          // sanity-check: a real MP3 is never < 500 bytes
+        await playBuffer(buf, pbRate);
+        return;
+      }
+    }
+  }catch(_){ /* not on Netlify, or function returned error */ }
+
+  // ───────────────────────────────────────────────────────────────────
+  // METHOD 2 — Web Speech API with a real km-KH voice + pitch control
+  // ───────────────────────────────────────────────────────────────────
+  const voices = _voices.length ? _voices : await loadVoices();
+  const kmVoice = voices.find(v=>v.lang.toLowerCase()==='km-kh')
+               || voices.find(v=>v.lang.toLowerCase().startsWith('km'));
+  if(kmVoice){
+    const u=new SpeechSynthesisUtterance(text);
+    u.voice=kmVoice; u.lang='km-KH';
+    u.pitch = isMale ? 0.6 : 1.4;
+    u.rate  = isMale ? 0.75 : 0.9;
+    speechSynthesis.speak(u);
+    return;
+  }
+
+  // ───────────────────────────────────────────────────────────────────
+  // METHOD 3 — WSA lang-hint (no listed km voice; some browsers still try)
+  // ───────────────────────────────────────────────────────────────────
+  const uHint=new SpeechSynthesisUtterance(text);
+  uHint.lang='km-KH';
+  uHint.pitch = isMale ? 0.6 : 1.4;
+  uHint.rate  = isMale ? 0.75 : 0.9;
+  let started=false;
+  uHint.onstart=()=>{ started=true; };
+  uHint.onerror=()=>{
+    if(!started) showToast('⚠️ No Khmer voice on this device. Deploy to Netlify for audio.','error');
+  };
+  speechSynthesis.speak(uHint);
+}
+
+// Named wrappers (keep onclick strings clean)
+function playKhmerMale(text,evt){
+  if(evt&&evt.stopPropagation)evt.stopPropagation();
+  playKhmerAudio(text,'male');
+}
+function playKhmerFemaleBtn(text,evt){
+  if(evt&&evt.stopPropagation)evt.stopPropagation();
+  playKhmerAudio(text,'female');
+}
+
+function playEnglishAudio(text,evt){
+  if(evt&&evt.stopPropagation)evt.stopPropagation();
+  stopAudio();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=0.85; u.pitch=1.0;
+  speechSynthesis.speak(u);
+}
+function stopAudio(){
+  if(_currentSrc){ try{_currentSrc.stop();}catch(e){} _currentSrc=null; }
+  if(currentAudio){ currentAudio.pause(); currentAudio=null; }
+  speechSynthesis.cancel();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ADD CUSTOM WORD
+// ═══════════════════════════════════════════════════════════
+let addCtx = {type:'cat',key:'custom'};
+function openAddWord(type,key){
+  addCtx={type,key};
+  document.getElementById('add-en').value='';
+  document.getElementById('add-km').value='';
+  document.getElementById('add-rom').value='';
+  document.getElementById('add-cat').value=type==='cat'?key:'custom';
+  document.getElementById('add-status').textContent='';
+  openModal('add-modal');
+}
+
+async function addCustomWord(){
+  const en = document.getElementById('add-en').value.trim();
+  if(!en){ showToast('English word is required','error'); return; }
+  let km = document.getElementById('add-km').value.trim();
+  let rom = document.getElementById('add-rom').value.trim();
+  const cat = document.getElementById('add-cat').value;
+  const status = document.getElementById('add-status');
+
+  if(!km){
+    status.innerHTML = '<span class="spinner"></span> Translating...';
+    try {
+      const result = await translateText(en);
+      km = result.km;
+      rom = result.rom || rom;
+      document.getElementById('add-km').value = km;
+      if(rom) document.getElementById('add-rom').value = rom;
+      status.textContent = '✅ Translation fetched!';
+    } catch(e){
+      status.textContent = '⚠️ Translation failed. Please enter manually.';
+      return;
+    }
+  }
+
+  const id = 'CW_'+Date.now();
+  const word = {id, en, km, rom, category: cat, custom: true};
+  if(addCtx.type==='grade') word.grade=addCtx.key;
+  STATE.customWords.push(word);
+  saveProgress();
+  closeModal('add-modal');
+  showToast('✅ Word added!','success');
+  // refresh list
+  if(STATE.currentSection){
+    if(STATE.currentSection.startsWith('grade-')) showWordList('grade', STATE.currentSection.replace('grade-',''));
+    else if(STATE.currentSection.startsWith('cat-')) showWordList('cat', STATE.currentSection.replace('cat-',''));
+  }
+}
+
+async function translateText(text){
+  // Try Google unofficial translate API for translation + transliteration
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=km&hl=en&dt=t&dt=bd&dt=rm&dj=1&q=${encodeURIComponent(text)}`;
+  const resp = await fetch(url);
+  const data = await resp.json();
+  let km = '';
+  if(data.sentences && data.sentences[0]) km = data.sentences[0].trans || '';
+  let rom = '';
+  if(data.sentences && data.sentences[0]) rom = data.sentences[0].translit || '';
+  // fallback MyMemory
+  if(!km){
+    const r2 = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|km`);
+    const d2 = await r2.json();
+    km = d2.responseData?.translatedText || '';
+  }
+  return {km, rom};
+}
+
+// ═══════════════════════════════════════════════════════════
+//  TRANSLATOR TAB
+// ═══════════════════════════════════════════════════════════
+function renderTranslate(){
+  const c = document.getElementById('main-content');
+  c.innerHTML = `
+    <div style="margin-bottom:14px">
+      <div class="sec-title">🔄 Translator <span style="font-family:'Noto Sans Khmer',sans-serif;font-size:.9rem;color:var(--text-light);margin-left:8px">ប្រែ</span></div>
+      <div style="font-size:.78rem;color:var(--text-light);margin-top:4px">Translate words, phrases, or sentences — with correct Khmer word order</div>
+    </div>
+    <div class="info-box">
+      🌐 <strong>Internet required</strong> for live translation.<br>
+      ℹ️ Khmer sentence structure: Subject → Verb → Object (same as English but adjectives follow nouns).
+    </div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:.8rem;font-weight:700;color:var(--text-medium);margin-bottom:6px">Speaker Gender for polite particles:</div>
+      <div class="gtoggle">
+        <button class="gtbtn ${STATE.currentGender==='male'?'active':''}" onclick="setGender('male',this)">♂ Male (បាទ)</button>
+        <button class="gtbtn fem-btn ${STATE.currentGender==='female'?'active':''}" onclick="setGender('female',this)">♀ Female (ចាស)</button>
+      </div>
+    </div>
+    <div class="tr-area">
+      <div class="tr-input">
+        <div class="tr-label">ENGLISH</div>
+        <textarea id="tr-en" placeholder="Type a word, phrase, or sentence..." rows="4" oninput="clearTrOutput()"></textarea>
+      </div>
+      <div class="tr-out">
+        <div class="tr-label">KHMER • ខ្មែរ</div>
+        <div class="tr-km" id="tr-km-out">—</div>
+        <div class="tr-rom" id="tr-rom-out"></div>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="doTranslate()" id="tr-btn">🔄 Translate</button>
+    <div class="audio-row" style="margin-top:14px" id="tr-audio-row" style="display:none">
+      <button class="aud-btn eng" onclick="playEnglishAudio(document.getElementById('tr-en').value,event)">🔊 English</button>
+      <button class="aud-btn" id="tr-km-aud-m" onclick="playKhmerMale(lastTranslatedKm,event)">🔊 Khmer ♂</button>
+      <button class="aud-btn fem" id="tr-km-aud-f" onclick="playKhmerFemaleBtn(lastTranslatedKmFemale,event)">🔊 Khmer ♀</button>
+    </div>
+    <div id="tr-gender-note" style="margin-top:10px"></div>
+  `;
+}
+
+function setGender(g, el){
+  STATE.currentGender = g;
+  document.querySelectorAll('.gtbtn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function clearTrOutput(){
+  document.getElementById('tr-km-out').textContent='—';
+  document.getElementById('tr-rom-out').textContent='';
+}
+
+let lastTranslatedKm = '';
+let lastTranslatedKmFemale = '';
+async function doTranslate(){
+  const text = document.getElementById('tr-en').value.trim();
+  if(!text){ showToast('Please enter text to translate','error'); return; }
+  const btn = document.getElementById('tr-btn');
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Translating...';
+  try {
+    const result = await translateText(text);
+    let km = result.km;
+    // Add gender particle if single word response (greetings/yes/no)
+    const textLower = text.toLowerCase().trim();
+    if(textLower==='yes') km = STATE.currentGender==='male'?'បាទ':'ចាស';
+    else if(textLower==='no') km = 'ទេ';
+    else if(textLower==='thank you'||textLower==='thanks') km = STATE.currentGender==='male'?'អរគុណបាទ':'អរគុណចាស';
+    else if(textLower==='hello'||textLower==='hi') km = STATE.currentGender==='male'?'សួស្ដីបាទ':'សួស្ដីចាស';
+    else if(textLower==='sorry') km = STATE.currentGender==='male'?'សូមទោសបាទ':'សូមទោសចាស';
+
+    lastTranslatedKm = km;
+    // build female version for common polite words
+    const textLowerF = text.toLowerCase().trim();
+    lastTranslatedKmFemale = km.replace('បាទ','ចាស'); // swap particle if present
+    if(lastTranslatedKmFemale===km){ // no swap happened — check full phrases
+      if(textLowerF==='yes') lastTranslatedKmFemale='ចាស';
+      else if(textLowerF==='thank you'||textLowerF==='thanks') lastTranslatedKmFemale='អរគុណចាស';
+      else if(textLowerF==='hello'||textLowerF==='hi') lastTranslatedKmFemale='សួស្ដីចាស';
+      else if(textLowerF==='sorry') lastTranslatedKmFemale='សូមទោសចាស';
+    }
+    document.getElementById('tr-km-out').textContent = km||'—';
+    document.getElementById('tr-rom-out').textContent = result.rom||'';
+    document.getElementById('tr-audio-row').style.display='flex';
+
+    // gender note for polite words
+    const politeWords = ['yes','hello','hi','sorry','thank you','thanks','goodbye','bye'];
+    if(politeWords.some(w=>textLower.includes(w))){
+      document.getElementById('tr-gender-note').innerHTML=`
+        <div class="info-box">
+          👫 <strong>Gender particles:</strong> Male speakers add <strong>បាទ (bat)</strong>, Female speakers add <strong>ចាស (chas)</strong> for polite speech.<br>
+          Showing: ${STATE.currentGender==='male'?'<span class="gbadge male">♂ Male</span>':'<span class="gbadge female">♀ Female</span>'}
+        </div>`;
+    } else {
+      document.getElementById('tr-gender-note').innerHTML='';
+    }
+  } catch(e){
+    showToast('Translation failed. Check internet connection.','error');
+  }
+  btn.disabled=false; btn.innerHTML='🔄 Translate';
+}
+
+
+// ═══════════════════════════════════════════════════════════
+//  LEARN TAB (Alphabet + Numbers)
+// ═══════════════════════════════════════════════════════════
+function renderLearn(){
+  const c = document.getElementById('main-content');
+  c.innerHTML = `
+    <div class="sec-title" style="margin-bottom:14px">🔡 Khmer Alphabet &amp; Numbers <span style="font-family:'Noto Sans Khmer',sans-serif;font-size:.9rem;color:var(--text-light);margin-left:8px">អក្សរខ្មែរ</span></div>
+    <div class="nav-tabs">
+      <button class="nav-tab ${STATE.learnTab==='consonants'?'active':''}" onclick="setLearnTab('consonants',this)">🔡 Consonants (33)</button>
+      <button class="nav-tab ${STATE.learnTab==='vowels'?'active':''}" onclick="setLearnTab('vowels',this)">🔤 Vowels</button>
+      <button class="nav-tab ${STATE.learnTab==='numbers'?'active':''}" onclick="setLearnTab('numbers',this)">🔢 Numbers</button>
+      <button class="nav-tab ${STATE.learnTab==='flashcard'?'active':''}" onclick="setLearnTab('flashcard',this)">🃏 Flashcards</button>
+    </div>
+    <div id="learn-content"></div>
+  `;
+  renderLearnContent();
+}
+
+function setLearnTab(tab, el){
+  STATE.learnTab = tab;
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderLearnContent();
+}
+
+function renderLearnContent(){
+  const el = document.getElementById('learn-content');
+  if(!el) return;
+  if(STATE.learnTab==='consonants') renderConsonants(el);
+  else if(STATE.learnTab==='vowels') renderVowels(el);
+  else if(STATE.learnTab==='numbers') renderNumbers(el);
+  else if(STATE.learnTab==='flashcard') renderFlashcard(el);
+}
+
+function renderConsonants(el){
+  el.innerHTML = `
+    <div class="info-box" style="margin-bottom:12px">
+      ℹ️ Khmer has <strong>33 consonants</strong> in two classes. 1st class (ស series) and 2nd class (អ series) affect vowel pronunciation.<br>
+      Click any letter to hear it pronounced!
+    </div>
+    <div class="alpha-grid">${CONSONANTS.map((c,i)=>`
+      <div class="alpha-card" onclick="openLetter('con',${i})">
+        <span class="kl">${c.kh}</span>
+        <div class="lr">${c.rom}</div>
+        <div class="ln">Class ${c.class==='1st'?'1':'2'}</div>
+      </div>`).join('')}
+    </div>`;
+}
+
+function renderVowels(el){
+  el.innerHTML = `
+    <div class="info-box" style="margin-bottom:12px">
+      ℹ️ Khmer dependent vowels are written above, below, before, or after the consonant. The small box ▪ represents a consonant base.
+    </div>
+    <div class="alpha-grid">${VOWELS.map((v,i)=>`
+      <div class="alpha-card" onclick="openLetter('vow',${i})">
+        <span class="kl">ក${v.kh}</span>
+        <div class="lr">${v.rom}</div>
+        ${v.ex?`<div class="ln">${v.ex}</div>`:''}
+      </div>`).join('')}
+    </div>`;
+}
+
+function renderNumbers(el){
+  el.innerHTML = `
+    <div class="info-box" style="margin-bottom:12px">
+      ℹ️ Khmer uses its own numeral system. The numbers below show Khmer script with romanization. Click to hear!
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">
+      ${KH_NUMBERS.map((n,i)=>`
+        <div class="alpha-card" onclick="playKhmerMale('${n.kh}',event)" style="padding:16px 10px">
+          <div style="font-size:1.4rem;font-weight:700;color:var(--text-light)">${n.arab}</div>
+          <span class="kl" style="font-size:2.4rem">${n.kh}</span>
+          <div class="lr">${n.rom}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderFlashcard(el){
+  // Build flash list from consonants
+  if(!STATE.flashList.length){
+    STATE.flashList = CONSONANTS.map(c=>({kh:c.kh,rom:c.rom,name:c.name,type:'consonant'}));
+    STATE.flashIndex = 0;
+  }
+  const item = STATE.flashList[STATE.flashIndex];
+  el.innerHTML = `
+    <div class="info-box" style="margin-bottom:12px">
+      🃏 Click the flashcard to hear pronunciation. Use arrows to navigate.<br>
+      <button class="btn btn-sm" style="margin-top:6px;background:var(--bg-light);color:var(--text-dark);border:none;border-radius:10px;cursor:pointer;font-family:'Poppins',sans-serif" onclick="startFlash('consonants')">Consonants</button>
+      <button class="btn btn-sm" style="margin-top:6px;background:var(--bg-light);color:var(--text-dark);border:none;border-radius:10px;cursor:pointer;font-family:'Poppins',sans-serif" onclick="startFlash('numbers')">Numbers</button>
+    </div>
+    <div class="flashcard" onclick="playKhmerMale('${item.kh}',null)">
+      <div class="fl-kl">${item.kh}</div>
+      <div class="fl-rom">${item.rom}</div>
+      <div class="fl-name">${item.name||''}</div>
+    </div>
+    <div class="fl-nav">
+      <button class="btn btn-outline btn-sm" onclick="flashNav(-1)">← Prev</button>
+      <span style="font-size:.85rem;color:var(--text-light)">${STATE.flashIndex+1} / ${STATE.flashList.length}</span>
+      <button class="btn btn-primary btn-sm" onclick="flashNav(1)">Next →</button>
+    </div>`;
+}
+
+function startFlash(type){
+  if(type==='consonants') STATE.flashList = CONSONANTS.map(c=>({kh:c.kh,rom:c.rom,name:c.name,type:'consonant'}));
+  else STATE.flashList = KH_NUMBERS.map(n=>({kh:n.kh,rom:n.rom,name:n.arab,type:'number'}));
+  STATE.flashIndex=0;
+  renderFlashcard(document.getElementById('learn-content'));
+}
+
+function flashNav(dir){
+  STATE.flashIndex = (STATE.flashIndex+dir+STATE.flashList.length)%STATE.flashList.length;
+  renderFlashcard(document.getElementById('learn-content'));
+}
+
+function openLetter(type,idx){
+  let item;
+  if(type==='con') item=CONSONANTS[idx];
+  else item=VOWELS[idx];
+  document.getElementById('lm-title').textContent = type==='con'?`Consonant: ${item.kh}`:`Vowel: ក${item.kh}`;
+  let html = `
+    <div class="trans-box" style="margin-bottom:16px">
+      <div style="font-family:'Noto Sans Khmer',sans-serif;font-size:5rem;font-weight:700;color:var(--primary-dark)">${type==='con'?item.kh:'ក'+item.kh}</div>
+      <div style="font-size:1.1rem;color:var(--text-medium);font-style:italic;margin-top:8px">${item.rom}</div>
+      ${type==='con'&&item.name?`<div style="font-size:.85rem;color:var(--text-light);margin-top:4px">"${item.name}"</div>`:''}
+    </div>`;
+  if(type==='con'){
+    html += `
+      <div class="info-box">
+        <strong>Class:</strong> ${item.class}<br>
+        <strong>Romanization:</strong> ${item.rom}<br>
+        ${item.class==='1st'?'1st class (ស series): vowels pronounced with "a" quality':'2nd class (អ series): vowels pronounced with "o/ea" quality'}
+      </div>`;
+  } else {
+    html += `<div class="info-box"><strong>Sound:</strong> ${item.rom}${item.ex?'<br><strong>Example:</strong> '+item.ex:''}</div>`;
+  }
+  html += `<div class="audio-row" style="margin-top:16px">
+    <button class="aud-btn" onclick="playKhmerMale('${type==='con'?item.kh:'ក'+item.kh}',event)">🔊 ♂ Male</button>
+    <button class="aud-btn fem" onclick="playKhmerFemaleBtn('${type==='con'?item.kh:'ក'+item.kh}',event)">🔊 ♀ Female</button>
+  </div>
+  <button class="btn btn-outline btn-full" style="margin-top:12px" onclick="closeModal('letter-modal')">Cancel</button>`;
+  document.getElementById('lm-body').innerHTML=html;
+  openModal('letter-modal');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  PROGRESS TAB
+// ═══════════════════════════════════════════════════════════
+function renderProgress(){
+  const c = document.getElementById('main-content');
+  if(STATE.isGuest){
+    c.innerHTML=`
+      <div class="empty-state">
+        <div class="ei">🔒</div>
+        <div style="font-weight:700;margin-bottom:8px">Progress not saved in Guest mode</div>
+        <div style="font-size:.82rem">Exit and login with your name to save progress across sessions.</div>
+      </div>`;
+    return;
+  }
+  const total = totalWordCount();
+  const learned = learnedCount();
+  const pct = total?Math.round((learned/total)*100):0;
+  const custom = STATE.customWords.length;
+
+  // Grade breakdown
+  const grades=['K','1','2','3','4','5','6','7','8','9','10','11','12'];
+  let gradeRows='';
+  for(const g of grades){
+    const words=getAllWordsForGrade(g);
+    const lc=words.filter(w=>isLearned(w.id)).length;
+    const pp=Math.round((lc/words.length)*100);
+    gradeRows+=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <div style="min-width:32px;font-size:.8rem;font-weight:700;color:var(--primary)">Gr ${g}</div>
+      <div style="flex:1"><div class="progress-wrap"><div class="progress-fill" style="width:${pp}%"></div></div></div>
+      <div style="font-size:.75rem;color:var(--text-light);min-width:40px;text-align:right">${lc}/${words.length}</div>
+    </div>`;
+  }
+
+  c.innerHTML=`
+    <div class="sec-title" style="margin-bottom:16px">📊 Your Progress</div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">${learned}</div>
+        <div class="stat-lbl">Words Learned</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">${pct}%</div>
+        <div class="stat-lbl">Completion</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">${total}</div>
+        <div class="stat-lbl">Total Words</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">${custom}</div>
+        <div class="stat-lbl">Custom Words</div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:12px">Overall Progress</div>
+      <div class="progress-wrap" style="height:12px"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:.8rem;color:var(--text-light);margin-top:6px">${learned} of ${total} words mastered</div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:12px">📚 By Grade Level</div>
+      ${gradeRows}
+    </div>
+    <button class="btn btn-danger btn-sm" onclick="clearProgress()">🗑️ Reset All Progress</button>
+  `;
+}
+
+function totalWordCount(){
+  let n=0;
+  for(const g of Object.values(GRADE_WORDS)) n+=g.length;
+  for(const c of Object.values(CAT_WORDS)) n+=c.length;
+  n+=STATE.customWords.length;
+  return n;
+}
+
+function clearProgress(){
+  if(!confirm('Reset ALL progress? This cannot be undone.')) return;
+  STATE.progress={};
+  saveProgress();
+  renderProgress();
+  showToast('Progress reset','success');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  MODAL HELPERS
+// ═══════════════════════════════════════════════════════════
+function openModal(id){ document.getElementById(id).classList.add('active'); }
+function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+// Close modal on overlay click
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',function(e){ if(e.target===o) closeModal(o.id); });
+});
+
+// ═══════════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg, type=''){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show '+(type||'');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.className='toast'; }, 3000);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  KEYBOARD SHORTCUT: Escape closes modals
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.overlay.active').forEach(o=>o.classList.remove('active'));
+  }
+});
+</script>
+</body>
+</html>
